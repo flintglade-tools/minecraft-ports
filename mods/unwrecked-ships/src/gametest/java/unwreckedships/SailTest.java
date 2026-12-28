@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
@@ -17,23 +18,25 @@ public class SailTest implements FabricClientGameTest {
             BlockPos ship = photo.structure("unwrecked_ships:ship");
             photo.run("tp @p " + ship.getX() + " 90 " + ship.getZ());
             photo.settle();
-            Map<String, Integer> found = look(photo, ship);
+            Map<String, Integer> found = look(photo.game, ship);
             System.out.println("SHIP " + ship + " " + found);
             check(found, "wool", 20);
             check(found, "planks", 40);
             check(found, "container", 1);
             check(found, "loot", 3);
             if (Photo.wanted()) around(photo, ship, "ship");
-
-            // twenty more, so rare hulls and crews show up too
+        }
+        // twenty more side by side, so rare hulls and crews show up too
+        try (var game = context.worldBuilder().create()) {
+            for (String c : new String[] {"difficulty normal", "gamerule spawn_mobs false", "forceload add -32 -32 223 223", "forceload add -32 224 223 351"}) game.getServer().runCommand(c);
+            context.waitTicks(200);
+            for (int i = 0; i < 20; i++) game.getServer().runCommand("place structure unwrecked_ships:" + (i < 14 ? "ship " : "nether_ship ") + i % 4 * 64 + " -60 " + i / 4 * 64);
+            context.waitTicks(20);
             Map<String, Integer> fleet = new TreeMap<>();
             for (int i = 0; i < 20; i++) {
-                BlockPos at = new BlockPos(ship.getX() + 200 + i % 5 * 64, 150, ship.getZ() + i / 5 * 64);
-                photo.run("tp @p " + at.getX() + " 190 " + at.getZ());
-                photo.settle();
-                photo.run("place structure unwrecked_ships:" + (i < 14 ? "ship " : "nether_ship ") + at.getX() + " " + at.getY() + " " + at.getZ());
-                context.waitTicks(5);
-                look(photo, at).forEach((k, v) -> fleet.merge(k, v, Integer::sum));
+                Map<String, Integer> one = look(game, new BlockPos(i % 4 * 64, 0, i / 4 * 64));
+                if (one.getOrDefault("planks", 0) < 40) throw new AssertionError("ship " + i + " is not there: " + one);
+                one.forEach((k, v) -> fleet.merge(k, v, Integer::sum));
             }
             System.out.println("FLEET " + fleet);
             for (String crew : new String[] {"villager", "pillager", "piglin", "zombified_piglin"}) check(fleet, crew, 1);
@@ -49,11 +52,11 @@ public class SailTest implements FabricClientGameTest {
         }
     }
 
-    static Map<String, Integer> look(Photo photo, BlockPos p) {
+    static Map<String, Integer> look(TestSingleplayerContext game, BlockPos p) {
         Map<String, Integer> found = new TreeMap<>();
-        photo.game.getServer().runOnServer(s -> {
+        game.getServer().runOnServer(s -> {
             var level = s.overworld();
-            for (BlockPos q : BlockPos.betweenClosed(p.offset(-32, 0, -32).atY(40), p.offset(32, 0, 32).atY(230))) {
+            for (BlockPos q : BlockPos.betweenClosed(p.offset(-32, 0, -32).atY(-60), p.offset(31, 0, 31).atY(230))) {
                 String id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(q).getBlock()).getPath();
                 if (id.endsWith("_wool")) found.merge("wool", 1, Integer::sum);
                 if (id.endsWith("_planks")) { found.merge("planks", 1, Integer::sum); found.merge(id, 1, Integer::sum); }
@@ -65,7 +68,7 @@ public class SailTest implements FabricClientGameTest {
                 }
             }
             for (var e : level.getAllEntities())
-                if (e.blockPosition().distManhattan(p) < 60) found.merge(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath(), 1, Integer::sum);
+                if (Math.abs(e.getX() - p.getX()) <= 32 && Math.abs(e.getZ() - p.getZ()) <= 32) found.merge(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath(), 1, Integer::sum);
         });
         return found;
     }
