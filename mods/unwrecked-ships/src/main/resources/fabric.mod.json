@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "unwrecked-ships",
+  "version": "${version}",
+  "name": "Unwrecked Ships",
+  "description": "The game's shipwrecks, whole again and under sail, in the ocean and the Nether. Wpgradford's data pack for current Minecraft.",
+  "authors": [
+    "Wpgradford",
+    "WightofShadows"
+  ],
+  "contributors": [
+    "Flintglade (port)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/flintglade-tools/minecraft-ports",
+    "sources": "https://github.com/flintglade-tools/minecraft-ports",
+    "issues": "https://github.com/flintglade-tools/minecraft-ports/issues"
+  },
+  "license": "MIT",
+  "icon": "pack.png",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.20",
+    "minecraft": "${minecraft_range}",
+    "fabric-resource-loader-v1": "*"
+  }
+}

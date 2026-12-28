@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rewrites the world features of an older Minecraft datapack to the format used by 26.4.
+"""Rewrites the world features and structure processors of an older Minecraft datapack to the format used by 26.4.
 
     python3 upgrade_worldgen.py path/to/datapack
 
@@ -81,7 +81,7 @@ def main(root):
         return o
 
     for w in base:
-        for f in sorted([*(w / 'feature').rglob('*.json'), *(w / 'placed_feature').rglob('*.json')]):
+        for f in sorted([f for kind in ('feature', 'placed_feature', 'processor_list') for f in (w / kind).rglob('*.json')]):
             f.write_text(json.dumps(place(tidy(json.loads(f.read_text()))), indent=2) + '\n')
     print(len(features), 'features,', sum(bool(p) for _, p in moved.values()), 'of them patches')
 

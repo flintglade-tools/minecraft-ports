@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "unwrecked-ships-test",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "unwreckedships.SailTest"
+    ]
+  },
+  "depends": {
+    "unwrecked-ships": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}

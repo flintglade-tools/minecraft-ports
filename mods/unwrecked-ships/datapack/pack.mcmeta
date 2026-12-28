@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Ships of all types sailing the seas!",
+    "min_format": [
+      129,
+      0
+    ],
+    "max_format": [
+      129,
+      0
+    ]
+  }
+}

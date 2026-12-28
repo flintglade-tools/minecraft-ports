@@ -1,0 +1,513 @@
+{
+  "processors": [
+    {
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:oak_log",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_oak_log",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:oak_log",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_oak_log",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:spruce_log",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_spruce_log",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:spruce_log",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_spruce_log",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:birch_log",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_birch_log",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:birch_log",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_birch_log",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:jungle_log",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_jungle_log",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:jungle_log",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_jungle_log",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:acacia_log",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_acacia_log",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:acacia_log",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_acacia_log",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:dark_oak_log",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_dark_oak_log",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:dark_oak_log",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_dark_oak_log",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:mangrove_log",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_mangrove_log",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:mangrove_log",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_mangrove_log",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:cherry_log",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_cherry_log",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:cherry_log",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_cherry_log",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:bamboo_block",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_bamboo_block",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:bamboo_block",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_bamboo_block",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:pale_oak_log",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_pale_oak_log",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:pale_oak_log",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_pale_oak_log",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:warped_stem",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_warped_stem",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:warped_stem",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_warped_stem",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:crimson_stem",
+              "properties": {
+                "axis": "x"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_crimson_stem",
+            "properties": {
+              "axis": "x"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "id": "minecraft:crimson_stem",
+              "properties": {
+                "axis": "y"
+              }
+            },
+            "probability": 1.0
+          },
+          "output_state": {
+            "id": "minecraft:stripped_crimson_stem",
+            "properties": {
+              "axis": "y"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
