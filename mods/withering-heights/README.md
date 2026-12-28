@@ -1,6 +1,6 @@
 # Withering Heights
 
-The Wither becomes a real boss fight. It has 600 health, more armour, two phases and new attacks: skull storms from above, a charge that ends in an explosion, a slam that leaves it stunned, sparks that hunt you down, and homing projectiles. It stays closer to the ground, so you can hit it, and it has its own death animation.
+The Wither becomes a real boss fight. It has 600 health, more armour, two phases and new attacks: skull storms from above, a charge that ends in an explosion, a slam that leaves it stunned, a chase with one explosion after another, and homing projectiles. It stays closer to the ground, so you can hit it, and it has its own death animation.
 
 Its Nether Star makes a new weapon, the Soul String. Hold right-click to play it: each note costs half a heart and sends out projectiles. Sneak while playing for a shockwave around you, at the price of a full heart.
 

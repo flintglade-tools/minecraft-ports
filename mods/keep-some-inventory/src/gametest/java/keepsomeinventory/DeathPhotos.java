@@ -25,8 +25,8 @@ public class DeathPhotos implements FabricClientGameTest {
             context.waitTicks(30);
             context.clickScreenButton("deathScreen.respawn");
             context.waitFor(mc -> mc.player != null && mc.player.isAlive());
-            photo.from(back.getX() + 0.5, back.getY(), back.getZ() + 1.5, g.getX() + 0.5, g.getY() - 0.8, g.getZ() + 0.5);
-            photo.hud();
+            photo.from(back.getX() + 0.5, back.getY(), back.getZ() + 1.5, g.getX() + 0.5, g.getY() - 0.4, g.getZ() + 0.5);
+            photo.hud(true);
             photo.settle();
             context.waitTicks(200); // messages fade
             photo.take("photo-back");
@@ -34,7 +34,6 @@ public class DeathPhotos implements FabricClientGameTest {
             context.waitTicks(10);
             photo.take("photo-inventory");
             context.runOnClient(mc -> mc.gui.setScreen(null));
-            photo.hud();
         }
     }
 }

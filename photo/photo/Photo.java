@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState.SelectedGameMode;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -33,13 +32,16 @@ public final class Photo implements AutoCloseable {
         context.runOnClient(mc -> { mc.options.renderDistance().set(8); mc.options.fov().set(70); });
         run("gamerule advance_time false", "gamerule advance_weather false", "gamerule spawn_mobs false", "gamerule send_command_feedback false",
             "time set noon", "weather clear", "difficulty normal", "gamemode spectator @p");
-        hud();
+        context.getInput().resizeWindow(1600, 900);
+        hud(false);
     }
 
     public void run(String... commands) { for (String c : commands) game.getServer().runCommand(c); }
 
     /** Shows or hides hearts, hotbar, hand and chat. */
-    public void hud() { context.getInput().pressKey(o -> o.keyToggleGui); }
+    public void hud(boolean shown) {
+        if (context.computeOnClient(mc -> mc.gui.hud.isHidden()) == shown) { context.getInput().pressKey(o -> o.keyToggleGui); context.waitTicks(2); }
+    }
 
     public BlockPos structure(String id) {
         return game.getServer().computeOnServer(s -> {
@@ -86,7 +88,7 @@ public final class Photo implements AutoCloseable {
         run("execute positioned " + x + " " + y + " " + z + " facing " + toX + " " + toY + " " + toZ + " run tp @p ~ ~ ~ ~ ~");
     }
 
-    public void take(String name) { context.takeScreenshot(TestScreenshotOptions.of(name).withSize(1600, 900)); }
+    public void take(String name) { context.takeScreenshot(name); }
 
     /** Pictures from the most open spots in a cave, looking along the longest view. */
     public void vista(BlockPos middle, int radius, Predicate<Holder<Biome>> where, int pictures, String name) {
@@ -121,5 +123,5 @@ public final class Photo implements AutoCloseable {
     }
 
     @Override
-    public void close() { hud(); game.close(); }
+    public void close() { hud(true); context.getInput().resizeWindow(854, 480); game.close(); }
 }
