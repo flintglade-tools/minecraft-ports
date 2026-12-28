@@ -11,6 +11,7 @@ Bonemeal on moss can also grow glow lichen, and cave vines or a spore blossom un
 It only has to be on the server. The changes appear in new chunks, so explore somewhere you haven't been.
 
 ## Changed from the original
+Bee nests hang on a small lump of moss, because the game no longer places them on their own.
 Medium diamond veins, which the original left out of lush caves, generate there as they do everywhere else.
 
 ## Credit

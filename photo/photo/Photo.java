@@ -53,8 +53,10 @@ public final class Photo implements AutoCloseable {
         });
     }
 
-    public BlockPos biome(String id) {
-        BlockPos p = game.getServer().computeOnServer(s -> s.overworld().findClosestBiome3d((Holder<Biome> b) -> b.is(Identifier.parse(id)), BlockPos.ZERO, 6400, 32, 64).getFirst());
+    public BlockPos biome(String id) { return biome(id, BlockPos.ZERO); }
+
+    public BlockPos biome(String id, BlockPos near) {
+        BlockPos p = game.getServer().computeOnServer(s -> s.overworld().findClosestBiome3d((Holder<Biome> b) -> b.is(Identifier.parse(id)), near, 6400, 32, 64).getFirst());
         System.out.println("PHOTO " + id + " at " + p);
         return p;
     }
