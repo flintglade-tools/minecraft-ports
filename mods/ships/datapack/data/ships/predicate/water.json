@@ -8,14 +8,6 @@
           "fluids": "minecraft:water"
         }
       }
-    },
-    {
-      "type": "minecraft:location_check",
-      "predicate": {
-        "fluid": {
-          "fluids": "minecraft:flowing_water"
-        }
-      }
     }
   ]
 }

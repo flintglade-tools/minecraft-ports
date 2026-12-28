@@ -10,16 +10,6 @@
           "offsetZ": -1,
           "predicate": {
             "fluid": {
-              "fluids": "minecraft:flowing_water"
-            }
-          }
-        },
-        {
-          "type": "minecraft:location_check",
-          "offsetX": -1,
-          "offsetZ": -1,
-          "predicate": {
-            "fluid": {
               "fluids": "minecraft:water"
             }
           }
@@ -29,16 +19,6 @@
     {
       "type": "minecraft:any_of",
       "terms": [
-        {
-          "type": "minecraft:location_check",
-          "offsetX": -1,
-          "offsetZ": 0,
-          "predicate": {
-            "fluid": {
-              "fluids": "minecraft:flowing_water"
-            }
-          }
-        },
         {
           "type": "minecraft:location_check",
           "offsetX": -1,
@@ -60,16 +40,6 @@
           "offsetZ": 1,
           "predicate": {
             "fluid": {
-              "fluids": "minecraft:flowing_water"
-            }
-          }
-        },
-        {
-          "type": "minecraft:location_check",
-          "offsetX": -1,
-          "offsetZ": 1,
-          "predicate": {
-            "fluid": {
               "fluids": "minecraft:water"
             }
           }
@@ -79,16 +49,6 @@
     {
       "type": "minecraft:any_of",
       "terms": [
-        {
-          "type": "minecraft:location_check",
-          "offsetX": 0,
-          "offsetZ": -1,
-          "predicate": {
-            "fluid": {
-              "fluids": "minecraft:flowing_water"
-            }
-          }
-        },
         {
           "type": "minecraft:location_check",
           "offsetX": 0,
@@ -110,16 +70,6 @@
           "offsetZ": 0,
           "predicate": {
             "fluid": {
-              "fluids": "minecraft:flowing_water"
-            }
-          }
-        },
-        {
-          "type": "minecraft:location_check",
-          "offsetX": 0,
-          "offsetZ": 0,
-          "predicate": {
-            "fluid": {
               "fluids": "minecraft:water"
             }
           }
@@ -129,16 +79,6 @@
     {
       "type": "minecraft:any_of",
       "terms": [
-        {
-          "type": "minecraft:location_check",
-          "offsetX": 0,
-          "offsetZ": 1,
-          "predicate": {
-            "fluid": {
-              "fluids": "minecraft:flowing_water"
-            }
-          }
-        },
         {
           "type": "minecraft:location_check",
           "offsetX": 0,
@@ -160,16 +100,6 @@
           "offsetZ": -1,
           "predicate": {
             "fluid": {
-              "fluids": "minecraft:flowing_water"
-            }
-          }
-        },
-        {
-          "type": "minecraft:location_check",
-          "offsetX": 1,
-          "offsetZ": -1,
-          "predicate": {
-            "fluid": {
               "fluids": "minecraft:water"
             }
           }
@@ -185,16 +115,6 @@
           "offsetZ": 0,
           "predicate": {
             "fluid": {
-              "fluids": "minecraft:flowing_water"
-            }
-          }
-        },
-        {
-          "type": "minecraft:location_check",
-          "offsetX": 1,
-          "offsetZ": 0,
-          "predicate": {
-            "fluid": {
               "fluids": "minecraft:water"
             }
           }
@@ -204,16 +124,6 @@
     {
       "type": "minecraft:any_of",
       "terms": [
-        {
-          "type": "minecraft:location_check",
-          "offsetX": 1,
-          "offsetZ": 1,
-          "predicate": {
-            "fluid": {
-              "fluids": "minecraft:flowing_water"
-            }
-          }
-        },
         {
           "type": "minecraft:location_check",
           "offsetX": 1,

@@ -10,6 +10,7 @@ Loot tables, item modifiers, predicates and advancement triggers:
   {"function": X, ...}      -> {"type": X, ...}
   value_check               -> int_value_check, with "range" renamed to "test"
   {"min": 1, "max": 3}      -> {"type": "minecraft:uniform", ...}  where a number is rolled (not in ranges)
+  flowing_water, flowing_lava -> water, lava
   exploration map targets   -> written as a tag, with the current tag names
   entity predicates         -> keys carry a namespace, "type" is "minecraft:entity_type"
 Functions: chat text in tellraw and title commands gets click_event and hover_event (JSON text only).
@@ -47,6 +48,13 @@ def one(terms):
     terms = [cond(t) for t in terms]
     return terms[0] if len(terms) == 1 else {'type': 'minecraft:all_of', 'terms': terms}
 
+def place(p):
+    """Location predicates: flowing water and lava are no longer fluids of their own."""
+    if 'fluid' in p and 'fluids' in p['fluid']:
+        f = p['fluid']['fluids']; new = [ns(x).replace(':flowing_', ':') if not x.startswith('#') else x for x in ([f] if isinstance(f, str) else f)]
+        p = {**p, 'fluid': {**p['fluid'], 'fluids': new[0] if len(set(new)) == 1 else sorted(set(new))}}
+    return p
+
 def cond(c):
     if isinstance(c, list): return one(c)
     if not isinstance(c, dict): return c                      # a reference to a predicate file
@@ -56,7 +64,10 @@ def cond(c):
     if t == 'minecraft:reference': return c['name']
     if t == 'minecraft:value_check': c = {'type': 'minecraft:int_value_check', 'value': rolled(c['value']), 'test': c['range']}
     if t == 'minecraft:entity_properties' and 'predicate' in c: c['predicate'] = entity(c['predicate'])
-    if 'terms' in c: c['terms'] = [cond(x) for x in c['terms']]
+    if t == 'minecraft:location_check' and 'predicate' in c: c['predicate'] = place(c['predicate'])
+    if 'terms' in c:
+        c['terms'] = [cond(x) for x in c['terms']]
+        if t in ('minecraft:any_of', 'minecraft:all_of'): c['terms'] = [x for i, x in enumerate(c['terms']) if x not in c['terms'][:i]]
     if 'term' in c: c['term'] = cond(c['term'])
     return c
 
