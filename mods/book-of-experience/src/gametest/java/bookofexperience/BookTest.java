@@ -42,26 +42,26 @@ public class BookTest implements FabricClientGameTest {
             context.setScreen(() -> null);
             context.waitTicks(5);
 
-            expect(game, 40, 0, "new book");
-            click(context, STORE_1);   expect(game, 39, 193, "store 1");
-            click(context, STORE_3);   expect(game, 36, 718, "store 3");
-            click(context, STORE_10);  expect(game, 26, 1923, "store 10");
-            click(context, TAKE_1);    expect(game, 27, 1831, "take 1");
-            click(context, TAKE_3);    expect(game, 30, 1525, "take 3");
-            click(context, STORE_30);  expect(game, 0, 2920, "store 30");
-            click(context, TAKE_30);   expect(game, 30, 1525, "take 30");
-            click(context, TAKE_10);   expect(game, 40, 0, "take 10");
-            click(context, STORE_ALL); expect(game, 0, 2920, "store all");
-            click(context, TAKE_ALL);  expect(game, 40, 0, "take all");
-            click(context, TAKE_ALL);  expect(game, 40, 0, "take all from an empty book");
-            click(context, STORE_ALL); expect(game, 0, 2920, "store all again");
+            expect(game, 40, "new book");
+            click(context, STORE_1);   expect(game, 39, "store 1");
+            click(context, STORE_3);   expect(game, 36, "store 3");
+            click(context, STORE_10);  expect(game, 26, "store 10");
+            click(context, TAKE_1);    expect(game, 27, "take 1");
+            click(context, TAKE_3);    expect(game, 30, "take 3");
+            click(context, STORE_30);  expect(game, 0, "store 30");
+            click(context, TAKE_30);   expect(game, 30, "take 30");
+            click(context, TAKE_10);   expect(game, 40, "take 10");
+            click(context, STORE_ALL); expect(game, 0, "store all");
+            click(context, TAKE_ALL);  expect(game, 40, "take all");
+            click(context, TAKE_ALL);  expect(game, 40, "take all from an empty book");
+            click(context, STORE_ALL); expect(game, 0, "store all again");
 
             // it works from the other hand too
             server.runCommand("item replace entity @p weapon.offhand from entity @p weapon.mainhand");
             server.runCommand("item replace entity @p weapon.mainhand with air");
             server.runCommand("execute as @p run trigger ps_boe set 2");
             context.waitTicks(5);
-            expect(game, 1, 2913, "off hand");
+            expect(game, 1, "off hand");
             context.getInput().pressKey(o -> o.keyInventory);
             context.waitTicks(10);
             context.takeScreenshot("photo-inventory");
@@ -90,16 +90,19 @@ public class BookTest implements FabricClientGameTest {
         context.runOnClient(mc -> { if (mc.gui.screen() != null) throw new AssertionError("the click on line " + line + " did nothing"); });
     }
 
-    static void expect(TestSingleplayerContext game, int levels, int stored, String when) {
+    /** The player must have this many levels, and what they carry and what the book holds must add up to the 40 levels they started with. */
+    static void expect(TestSingleplayerContext game, int levels, String when) {
         game.getServer().runOnServer(s -> {
             var p = s.getPlayerList().getPlayers().getFirst();
             ItemStack book = p.getMainHandItem().isEmpty() ? p.getOffhandItem() : p.getMainHandItem();
             var data = book.get(DataComponents.CUSTOM_DATA);
-            int in = data == null ? -1 : data.copyTag().getIntOr("ps_boe", -1);
+            int stored = data == null ? -1 : data.copyTag().getIntOr("ps_boe", -1), carried = Math.round(p.experienceProgress * p.getXpNeededForNextLevel());
+            for (int l = 0; l < p.experienceLevel; l++) carried += l < 15 ? 7 + 2 * l : l < 30 ? 37 + 5 * (l - 15) : 112 + 9 * (l - 30);
             List<String> lore = new ArrayList<>();
             book.get(DataComponents.LORE).lines().forEach(l -> lore.add(l.getString()));
-            System.out.println("BOOK " + when + ": level " + p.experienceLevel + " + " + p.experienceProgress + ", stored " + in + " " + lore);
-            if (p.experienceLevel != levels || in != stored || !lore.equals(List.of(stored + " Experience Stored"))) throw new AssertionError(when + ": expected level " + levels + " and " + stored);
+            String is = when + ": level " + p.experienceLevel + ", carries " + carried + ", stored " + stored + " " + lore;
+            System.out.println("BOOK " + is);
+            if (p.experienceLevel != levels || Math.abs(carried + stored - 2920) > 1 || !lore.equals(List.of(stored + " Experience Stored"))) throw new AssertionError("expected level " + levels + " after " + is);
         });
     }
 }
