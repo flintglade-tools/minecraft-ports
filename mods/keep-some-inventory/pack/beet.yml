@@ -1,0 +1,23 @@
+name: KeepSomeInventory
+author: PuckiSilver
+version: v2.1.0
+minecraft: "26.3"
+output: build
+require:
+  - bolt
+
+data_pack:
+  load: src
+  name: KeepSomeInventory
+  description: Don't lose your equipment when dying
+  min_format: 129
+  max_format: 129
+
+pipeline:
+  - mecha
+  - plugins.remove_empty_functions
+  - plugins.credit
+  # - beet.contrib.minify_json
+
+meta:
+  credit: pskeep2

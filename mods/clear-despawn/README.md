@@ -2,7 +2,7 @@
 
 Dropped items blink during their last seconds, so you can see what is about to vanish and grab it in time. It runs on the client only and works on any server.
 
-This is a port of [ClearDespawn by StrikerRocker](https://github.com/StrikerRockers-Mods/ClearDespawn), which stops at Minecraft 1.21.1. MIT licence, unchanged.
+This is a port of [ClearDespawn by StrikerRocker](https://github.com/StrikerRockers-Mods/ClearDespawn), which stops at Minecraft 1.20.2. MIT licence, unchanged.
 
 ## Settings
 Open them from Mod Menu, or edit `config/cleardespawn.toml`.

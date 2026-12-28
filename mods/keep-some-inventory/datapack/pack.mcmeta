@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "min_format": [
+      129,
+      0
+    ],
+    "max_format": [
+      129,
+      0
+    ],
+    "description": "Don't lose your equipment when dying"
+  }
+}

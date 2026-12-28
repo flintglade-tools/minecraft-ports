@@ -31,6 +31,7 @@ jobs:
           name: jars
           path: |
             mods/*/build/libs/*.jar
+            mods/*/build/libs/*.zip
             !mods/*/build/libs/*-sources.jar
       - uses: actions/upload-artifact@v7
         if: always()

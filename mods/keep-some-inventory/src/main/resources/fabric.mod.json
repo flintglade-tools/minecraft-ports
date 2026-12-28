@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "keep-some-inventory",
+  "version": "${version}",
+  "name": "Keep Some Inventory",
+  "description": "Keep your weapons, tools and armor when you die. Everything else drops where you died. Port of PuckiSilver's data pack to current Minecraft.",
+  "authors": ["PuckiSilver"],
+  "contributors": ["Flintglade (port)"],
+  "contact": {
+    "homepage": "https://github.com/flintglade-tools/minecraft-ports",
+    "sources": "https://github.com/flintglade-tools/minecraft-ports",
+    "issues": "https://github.com/flintglade-tools/minecraft-ports/issues"
+  },
+  "license": "MIT",
+  "icon": "pack.png",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.20",
+    "minecraft": "${minecraft_range}",
+    "fabric-resource-loader-v1": "*"
+  }
+}

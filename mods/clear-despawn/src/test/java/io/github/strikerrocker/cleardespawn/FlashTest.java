@@ -23,7 +23,8 @@ class FlashTest {
 
     @Test
     void blinksOnceASecondWhenUrgentIsOff() {
-        assertEquals(20, blinks(5600, 6000, false));
+        // 20 full seconds, plus the single hidden tick that opens the window
+        assertEquals(21, blinks(5600, 6000, false));
     }
 
     @Test

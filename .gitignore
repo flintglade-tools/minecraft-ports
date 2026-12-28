@@ -3,3 +3,8 @@ build/
 run/
 *.class
 .idea/
+
+mods/*/pack/build/
+mods/*/pack/.beet_cache/
+.beet_cache/
+__pycache__/
