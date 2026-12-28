@@ -43,22 +43,23 @@ public class CaveTest implements FabricClientGameTest {
         }
     }
 
-    /** Bee nests and lily pads are rare enough to miss in one cave, so these grow in a room made for them: half pool, half moss. */
+    /** Bee nests and lily pads are rare enough to miss in one cave, so these grow in a room made for them: half pool, half moss.
+     * It is high up because a flat world counts its bottom as y=0. */
     static void rare(ClientGameTestContext context) {
         try (var game = context.worldBuilder().create()) {
             game.getConnection().waitForChunksRender();
             context.waitTicks(60);
-            for (String c : new String[] {"gamerule max_block_modifications 9999999", "fillbiome -24 -64 -24 24 40 24 lush_caves", "fill -24 -61 -24 24 -61 24 moss_block", "fill -24 -63 -24 24 -61 0 water"}) game.getServer().runCommand(c);
+            for (String c : new String[] {"gamerule max_block_modifications 9999999", "fillbiome -24 -64 -24 24 40 24 lush_caves", "fill -24 7 -24 24 7 24 stone", "fill -24 8 -24 24 10 24 moss_block", "fill -24 8 -24 24 10 0 water"}) game.getServer().runCommand(c);
             Map<String, Integer> found = game.getServer().computeOnServer(s -> {
                 var level = s.overworld();
-                if (!level.getBlockState(new BlockPos(20, -61, -20)).is(Blocks.WATER) || !level.getBiome(new BlockPos(20, -60, 20)).is(Biomes.LUSH_CAVES)) throw new AssertionError("the room is not there");
+                if (!level.getBlockState(new BlockPos(20, 10, -20)).is(Blocks.WATER) || !level.getBiome(new BlockPos(20, 11, 20)).is(Biomes.LUSH_CAVES)) throw new AssertionError("the room is not there");
                 var placer = new FeaturePlacer(level, level.getChunkSource().getGenerator());
                 for (String name : new String[] {"waterlily_cave", "bee_nest"}) {
                     var feature = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE).getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, Identifier.withDefaultNamespace(name))).value();
-                    for (int i = 0; i < 60; i++) placer.placeWithBiomeCheck(feature, level.getRandom(), new BlockPos(-8, -64, -8 + i % 2 * 16));
+                    for (int i = 0; i < 60; i++) placer.placeWithBiomeCheck(feature, level.getRandom(), new BlockPos(-8, 0, -8 + i % 2 * 16));
                 }
                 Map<String, Integer> n = new TreeMap<>();
-                for (BlockPos p : BlockPos.betweenClosed(-32, -61, -32, 32, -50, 32)) {
+                for (BlockPos p : BlockPos.betweenClosed(-32, 8, -32, 32, 20, 32)) {
                     if (level.getBlockState(p).is(Blocks.LILY_PAD)) n.merge("lily_pad", 1, Integer::sum);
                     if (level.getBlockState(p).is(Blocks.BEE_NEST)) n.merge("bee_nest", 1, Integer::sum);
                     if (level.getBlockEntity(p) instanceof BeehiveBlockEntity hive && !hive.isEmpty()) n.merge("bees", 1, Integer::sum);
