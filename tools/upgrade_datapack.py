@@ -91,6 +91,12 @@ def loot(o):
 # trigger fields that hold a condition about an entity or a place
 CONTEXT = {'player', 'entity', 'source', 'victim', 'projectile', 'parent', 'partner', 'child', 'villager', 'zombie', 'lightning', 'bystander', 'location', 'cause'}
 
+CONDITIONS = {'minecraft:' + n for n in ('all_of any_of inverted entity_properties killed_by_player entity_scores random_chance random_chance_with_enchanted_bonus match_tool '
+              'table_bonus survives_explosion damage_source_properties location_check weather_check reference time_check value_check int_value_check '
+              'enchantment_active_check environment_attribute_check block_state_property').split()}
+
+def bare(v): return isinstance(v, dict) and 'condition' not in v and (ns(v['type']) not in CONDITIONS if isinstance(v.get('type'), str) else any(x in ENTITY for x in v))
+
 def advancement(a):
     a = dict(a); a['criteria'] = {n: dict(c) for n, c in a.get('criteria', {}).items()}
     for c in a['criteria'].values():
@@ -98,7 +104,7 @@ def advancement(a):
             if c['trigger'].split(':')[-1] in ('recipe_crafted', 'crafter_recipe_crafted'): c['conditions'] = {'recipes' if k == 'recipe_id' else k: v for k, v in c['conditions'].items()}
             c['conditions'] = {k: cond(v) if k in CONTEXT and (isinstance(v, list) or 'condition' in v) else v for k, v in c['conditions'].items()}
             for k, v in c['conditions'].items():              # the short form: a bare entity predicate
-                if k in CONTEXT - {'location'} and isinstance(v, dict) and 'type' not in v and any(x in ENTITY for x in v):
+                if k in CONTEXT - {'location'} and bare(v):
                     c['conditions'][k] = {'type': 'minecraft:entity_properties', 'entity': 'this', 'predicate': entity(v)}
     return a
 

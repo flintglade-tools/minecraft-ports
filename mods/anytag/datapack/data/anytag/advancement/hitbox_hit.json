@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "left_click_hitbox": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:interaction",
+            "minecraft:nbt": "{Tags:[\"anytag.hitbox\"]}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "anytag:remove/on_hit/on_hitbox_hit"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "anytag",
+  "version": "${version}",
+  "name": "AnyTag",
+  "description": "Put a floating name on any block. Leon's data pack for current Minecraft.",
+  "authors": [
+    "Leon (Blatko1)"
+  ],
+  "contributors": [
+    "Flintglade (port)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/flintglade-tools/minecraft-ports",
+    "sources": "https://github.com/flintglade-tools/minecraft-ports",
+    "issues": "https://github.com/flintglade-tools/minecraft-ports/issues"
+  },
+  "license": "MIT",
+  "icon": "pack.png",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.20",
+    "minecraft": "${minecraft_range}",
+    "fabric-resource-loader-v1": "*"
+  }
+}

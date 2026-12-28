@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "anytag-test",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "anytag.TagTest"
+    ]
+  },
+  "depends": {
+    "anytag": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}

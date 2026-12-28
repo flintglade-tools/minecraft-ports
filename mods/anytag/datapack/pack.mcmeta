@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Name tags on anything, anywhere",
+    "min_format": [129, 0],
+    "max_format": [129, 0]
+  }
+}

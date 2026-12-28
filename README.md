@@ -4,6 +4,7 @@ Open-source Minecraft mods and datapacks for the current version of the game. Ea
 
 | Port | Original | Minecraft | What it does |
 |---|---|---|---|
+| [AnyTag](mods/anytag) | [Blatko1](https://github.com/Blatko1/anytag) | 26.4 to 26.4.1, Fabric or datapack | Floating names on any block |
 | [Better Lush Caves](mods/better-lush-caves) | [EMD](https://modrinth.com/datapack/better-lush-caves) | 26.4 to 26.4.1, Fabric or datapack | More plants, ponds and bee nests in lush caves |
 | [ClearDespawn](mods/clear-despawn) | [StrikerRocker](https://github.com/StrikerRockers-Mods/ClearDespawn) | 26.4 to 26.4.1, Fabric | Dropped items blink before they despawn |
 | [Keep Some Inventory](mods/keep-some-inventory) | [PuckiSilver](https://github.com/PuckiSilver/KeepSomeInventory) | 26.4 to 26.4.1, Fabric or datapack | You keep weapons, tools and armor when you die, the rest drops |

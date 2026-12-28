@@ -1,0 +1,1 @@
+give @s firework_rocket[custom_name="Anytag",item_name="",lore=["Tag Anything, Anywhere"],custom_data={anytag:{}},tooltip_display={hidden_components:["minecraft:fireworks"]},custom_model_data={floats:[9380001]}] 1

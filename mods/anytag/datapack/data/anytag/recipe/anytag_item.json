@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "S"
+  ],
+  "key": {
+    "#": "minecraft:name_tag",
+    "S": "#minecraft:signs"
+  },
+  "result": {
+    "id": "minecraft:firework_rocket",
+    "components": {
+      "minecraft:custom_model_data": {"floats": [9380001]},
+      "minecraft:custom_name": "Anytag",
+      "minecraft:item_name": "",
+      "minecraft:lore": ["Tag Anything, Anywhere"],
+      "minecraft:custom_data": {"anytag": {}},
+      "minecraft:tooltip_display": {"hidden_components": ["minecraft:fireworks"]}
+    }
+  }
+}

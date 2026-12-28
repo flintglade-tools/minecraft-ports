@@ -1,0 +1,35 @@
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'anytag-test'
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+sourceSets.main.resources.srcDirs 'datapack', 'resourcepack'
+processResources.duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+// The same files as a plain datapack, for worlds and servers without Fabric
+def datapack = tasks.register('datapack', Zip) {
+	from 'datapack'
+	from 'LICENSE'
+	archiveFileName = "anytag-datapack-${project.version}.zip"
+	destinationDirectory = layout.buildDirectory.dir('libs')
+}
+assemble.dependsOn datapack
+
+
+// Textures, models and sounds, for players who use the datapack
+def resources = tasks.register('resourcepack', Zip) {
+	from 'resourcepack'
+	from 'LICENSE'
+	archiveFileName = "anytag-resourcepack-${project.version}.zip"
+	destinationDirectory = layout.buildDirectory.dir('libs')
+}
+assemble.dependsOn resources
