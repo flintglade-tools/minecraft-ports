@@ -21,7 +21,7 @@ def commands():
         yield from (f'loot spawn 0 200 0 loot {i}' for i in ids('loot_table'))
         yield from (f'place template {i} 0 100 0' for i in ids('structure', '.nbt'))
         yield from (f'locate structure {i}' for i in ids('worldgen/structure'))
-        yield from (f'locate biome {i}' for i in ids('worldgen/biome'))
+        yield from (f'place feature {i} 0 100 0' for i in ids('worldgen/feature'))
 
 server.mkdir(exist_ok=True); (server / 'mods').mkdir(exist_ok=True)
 urllib.request.urlretrieve(f'https://maven.neoforged.net/releases/net/neoforged/neoforge/{version}/neoforge-{version}-installer.jar', server / 'installer.jar')
@@ -52,12 +52,21 @@ def ask(command, n):
 
 until('Done (', 400)
 faults, asked = [], 0
-packs = ' '.join(ask('datapack list enabled', 'packs'))
-print(packs)
-if f'mod/{port.replace("-", "_")}' not in packs: faults.append('the game did not load it: ' + packs)
 for asked, command in enumerate(commands(), 1):
     answer = ask(command, asked)
     if any(BAD.search(l) for l in answer): faults.append(f'{command}: {" / ".join(answer)}')
+if port == 'better-lush-caves':   # it changes a biome the game already has, so look at one: grass grows down there only with the port
+    x, y, z = map(int, re.search(r'\[(-?\d+), (-?\d+), (-?\d+)\]', ' '.join(ask('locate biome minecraft:lush_caves', 'where'))).groups())
+    ask(f'forceload add {x - 48} {z - 48} {x + 47} {z + 47}', 'load'); time.sleep(20)
+    grass = 0
+    for dx in range(-48, 48, 32):
+        for dz in range(-48, 48, 32):
+            for ry in range(-60, 36, 32):
+                got = re.search(r'filled (\d+)', ' '.join(ask(f'fill {x + dx} {ry} {z + dz} {x + dx + 31} {ry + 31} {z + dz + 31} glass replace grass_block', 'grass')))
+                grass += int(got.group(1)) if got else 0
+    print(f'{grass} blocks of grass in the lush caves at {x} {y} {z}')
+    if not grass: faults.append('the lush caves are the ordinary ones')
+if not asked: faults.append('nothing to ask for')
 game.stdin.write('stop\n'); game.stdin.flush(); game.wait(120)
 faults += [l for l in lines if BROKEN.search(l)]
 print(f'{port} on NeoForge {version}: asked for {asked} things, {len(faults)} faults')

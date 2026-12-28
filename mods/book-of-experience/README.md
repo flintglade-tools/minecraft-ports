@@ -10,7 +10,8 @@ Four amethyst shards in the corners, an emerald above and below, a gold ingot on
 Hold it in either hand and open it. You can store or take 1, 3, 10 or 30 levels, or everything at once.
 
 ## Install
-- **Fabric:** put the jar in `mods`. It needs Fabric API.
+- **Fabric:** put the `fabric` jar in `mods`. It needs Fabric API.
+- **NeoForge:** put the `neoforge` jar in `mods`.
 - **Without mods:** put the datapack zip in the world's `datapacks` folder.
 
 It only has to be on the server.

@@ -7,7 +7,8 @@ Its Nether Star makes a new weapon, the Soul String. Hold right-click to play it
 **Don't fight the Wither near anything you care about.**
 
 ## Install
-- **Fabric:** put the jar in `mods` on the server and on every client. It needs Fabric API.
+- **Fabric:** put the `fabric` jar in `mods` on the server and on every client. It needs Fabric API.
+- **NeoForge:** put the `neoforge` jar in `mods` on the server and on every client.
 - **Without mods:** put the datapack zip in the world's `datapacks` folder and turn on the resource pack zip in the game.
 
 ## Settings

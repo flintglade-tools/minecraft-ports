@@ -10,7 +10,8 @@ Put a floating name on any block: over chests, doors, farms or a grave.
 To take a name down, right-click the middle of it and the Anytag drops. Left-click it and you get the name tag instead.
 
 ## Install
-- **Fabric:** put the jar in `mods` on the server. Clients need it only for the item's own picture. It needs Fabric API.
+- **Fabric:** put the `fabric` jar in `mods` on the server. Clients need it only for the item's own picture. It needs Fabric API.
+- **NeoForge:** put the `neoforge` jar in `mods` on the server. Clients need it only for the item's own picture.
 - **Without mods:** put the datapack zip in the world's `datapacks` folder. The resource pack zip is optional and gives the item its own picture.
 
 ## Changed from the original

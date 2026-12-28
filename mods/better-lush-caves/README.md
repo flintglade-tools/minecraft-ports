@@ -5,7 +5,8 @@ Lush caves with more in them. Pools get moss, clay, sand, dripleaf, seagrass and
 Bonemeal on moss can also grow glow lichen, and cave vines or a spore blossom underneath it.
 
 ## Install
-- **Fabric:** put the jar in `mods`. It needs Fabric API.
+- **Fabric:** put the `fabric` jar in `mods`. It needs Fabric API.
+- **NeoForge:** put the `neoforge` jar in `mods`.
 - **Without mods:** put the datapack zip in the world's `datapacks` folder.
 
 It only has to be on the server. The changes appear in new chunks, so explore somewhere you haven't been.
