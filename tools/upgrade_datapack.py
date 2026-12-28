@@ -8,7 +8,7 @@ Loot tables, item modifiers, predicates and advancement triggers:
   "functions": [a, b]       -> "modifier": [a, b]
   {"condition": X, ...}     -> {"type": X, ...}
   {"function": X, ...}      -> {"type": X, ...}
-  value_check               -> int_value_check
+  value_check               -> int_value_check, with "range" renamed to "test"
   {"min": 1, "max": 3}      -> {"type": "minecraft:uniform", ...}  where a number is rolled (not in ranges)
   entity predicates         -> keys carry a namespace, "type" is "minecraft:entity_type"
 Files that are already in the new format are left alone.
@@ -48,7 +48,7 @@ def cond(c):
     if 'condition' in c: c = {'type': ns(c.pop('condition')), **c}
     t = ns(c.get('type', ''))
     if t == 'minecraft:reference': return c['name']
-    if t == 'minecraft:value_check': c['type'] = 'minecraft:int_value_check'; c['value'] = rolled(c['value'])
+    if t == 'minecraft:value_check': c = {'type': 'minecraft:int_value_check', 'value': rolled(c['value']), 'test': c['range']}
     if t == 'minecraft:entity_properties' and 'predicate' in c: c['predicate'] = entity(c['predicate'])
     if 'terms' in c: c['terms'] = [cond(x) for x in c['terms']]
     if 'term' in c: c['term'] = cond(c['term'])

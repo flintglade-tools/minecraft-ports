@@ -5,7 +5,7 @@
     "min": 1,
     "max": 1000
   },
-  "range": {
+  "test": {
     "min": 0,
     "max": {
       "type": "minecraft:score",

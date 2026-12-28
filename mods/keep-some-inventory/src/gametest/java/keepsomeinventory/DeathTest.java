@@ -42,6 +42,7 @@ public class DeathTest implements FabricClientGameTest {
                 }
                 return sum;
             });
+            game.getServer().runCommand("kill @e[type=item]"); // the player respawns right here and would pick the drops up again
             context.waitTicks(30);
             context.clickScreenButton("deathScreen.respawn");
             context.waitFor(mc -> mc.player != null && mc.player.isAlive());
