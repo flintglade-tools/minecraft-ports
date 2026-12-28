@@ -87,7 +87,8 @@ public class BookTest implements FabricClientGameTest {
         context.waitTicks(1);
         context.getInput().pressMouse(0);
         context.waitTicks(8);
-        context.runOnClient(mc -> { if (mc.gui.screen() != null) throw new AssertionError("the click on line " + line + " did nothing"); });
+        context.takeScreenshot("click-" + line);
+        context.runOnClient(mc -> { if (mc.gui.screen() != null) throw new AssertionError("the click on line " + line + " left " + mc.gui.screen() + " open: " + mc.gui.screen().getTitle().getString() + " " + mc.gui.screen().getNarrationMessage().getString()); });
     }
 
     static void expect(TestSingleplayerContext game, int levels, int stored, String when) {
