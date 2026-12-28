@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "parkour-test",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": { "fabric-client-gametest": ["net.barribob.parkour.test.JumpTest"] },
+  "depends": { "mobs_attempt_parkour": "*", "fabric-client-gametest-api-v1": "*" }
+}

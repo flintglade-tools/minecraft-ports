@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "mobs_attempt_parkour",
+  "version": "${version}",
+  "name": "Mobs Attempt Parkour",
+  "description": "Some mobs jump over gaps, water, lava and fire to get to you. Barribob's mod for current Minecraft.",
+  "authors": ["Barribob"],
+  "contributors": ["Flintglade (port)"],
+  "contact": {
+    "homepage": "https://github.com/flintglade-tools/minecraft-ports",
+    "sources": "https://github.com/flintglade-tools/minecraft-ports",
+    "issues": "https://github.com/flintglade-tools/minecraft-ports/issues"
+  },
+  "license": "CC0-1.0",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": { "main": ["net.barribob.parkour.Parkour"] },
+  "depends": {
+    "fabricloader": ">=0.20",
+    "minecraft": "${minecraft_range}",
+    "fabric-lifecycle-events-v1": "*"
+  }
+}
