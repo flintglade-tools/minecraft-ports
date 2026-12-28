@@ -46,21 +46,22 @@ public class TrimTest implements FabricClientGameTest {
             System.out.println("TRIMS " + made + " combinations, template " + context.computeOnClient(mc -> new ItemStack(Items.COAL).get(DataComponents.PROVIDES_TRIM_MATERIAL)));
 
             context.getInput().resizeWindow(1600, 900);
-            for (String c : new String[] {"gamemode creative @p", "time set noon", "gamerule spawn_mobs false", "fill -14 -61 -4 14 -61 14 smooth_quartz", "fill -14 -60 9 14 -52 9 gray_concrete"}) server.runCommand(c);
+            for (String c : new String[] {"gamemode creative @p", "time set noon", "gamerule spawn_mobs false", "fill -14 -61 -4 14 -61 14 smooth_quartz", "fill -14 -60 9 14 -48 9 gray_concrete", "fill -14 -61 -36 14 -61 -27 smooth_quartz", "fill -14 -60 -26 14 -50 -26 gray_concrete"}) server.runCommand(c);
             for (int i = 0; i < 16; i++) {
                 String m = materials.get(i), p = PATTERNS[i % 9], a = ARMOR[i % 6];
-                server.runCommand("summon armor_stand " + ((i % 8) * 1.6 - 5.6) + " " + (i < 8 ? -60 : -57) + " " + (i < 8 ? 3 : 7) + " {NoGravity:1b,Rotation:[180f,0f],ShowArms:1b,NoBasePlate:1b,equipment:{" + String.join(",", List.of(
+                server.runCommand("summon armor_stand " + ((i % 8) * 1.6 - 5.6) + " " + (i < 8 ? -60 : -57.7) + " " + (i < 8 ? 3 : 4) + " {NoGravity:1b,Rotation:[180f,0f],ShowArms:1b,NoBasePlate:1b,equipment:{" + String.join(",", List.of(
                         part("head", a + "_helmet", m, p), part("chest", a + "_chestplate", m, p), part("legs", a + "_leggings", m, p), part("feet", a + "_boots", m, p))) + "}}");
             }
             for (int i = 0; i < 9; i++) server.runCommand("summon armor_stand " + (i * 1.3 - 5.2) + " -60 -30 {NoGravity:1b,NoBasePlate:1b,equipment:{" + part("chest", "elytra", materials.get(i + 3), PATTERNS[i]) + "}}");
-            server.runCommand("execute positioned 0 -57 -7 facing 0 -58 5 run tp @p ~ ~-1.62 ~ ~ ~");
+            server.runCommand("execute positioned 0 -57.6 -5 facing 0 -57.75 3 run tp @p ~ ~-1.62 ~ ~ ~");
             context.getInput().pressKey(o -> o.keyToggleGui);
+            context.runOnClient(mc -> mc.options.fov().set(50));
             context.waitTicks(160);
             context.takeScreenshot("photo-armor");
-            server.runCommand("execute positioned -3.5 -58.6 -1.5 facing -3.2 -59 3 run tp @p ~ ~-1.62 ~ ~ ~");
+            server.runCommand("execute positioned -1.6 -58.4 -1 facing -1.6 -58.95 3 run tp @p ~ ~-1.62 ~ ~ ~");
             context.waitTicks(40);
             context.takeScreenshot("photo-armor-close");
-            server.runCommand("execute positioned 0 -58 -37 facing 0 -59 -30 run tp @p ~ ~-1.62 ~ ~ ~");
+            server.runCommand("execute positioned 0 -58.8 -36.6 facing 0 -59.1 -30 run tp @p ~ ~-1.62 ~ ~ ~");
             context.waitTicks(80);
             context.takeScreenshot("photo-elytra");
             context.getInput().pressKey(o -> o.keyToggleGui);
@@ -69,8 +70,10 @@ public class TrimTest implements FabricClientGameTest {
             for (int i = 0; i < 9; i++) server.runCommand("item replace entity @p container." + (i + 25) + " with " + (i < 5 ? item("elytra", materials.get(i * 3), "heart") : item("leather_chestplate", materials.get(i), "heart")));
             for (int i = 0; i < 9; i++) server.runCommand("item replace entity @p hotbar." + i + " with danger_pottery_sherd[item_model=\"trimsexpanded:" + PATTERNS[i] + "_armor_trim_smithing_template\"]");
             server.runCommand("gamemode survival @p");
-            context.waitTicks(20);
+            context.runOnClient(mc -> mc.options.fov().set(70));
+            context.waitTicks(400);
             context.getInput().pressKey(o -> o.keyInventory);
+            context.getInput().setCursorPos(5, 5);
             context.waitTicks(20);
             context.takeScreenshot("photo-icons");
             context.getInput().pressKey(o -> o.keyInventory);

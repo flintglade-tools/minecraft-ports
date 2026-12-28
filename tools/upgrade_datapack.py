@@ -95,6 +95,7 @@ def advancement(a):
     a = dict(a); a['criteria'] = {n: dict(c) for n, c in a.get('criteria', {}).items()}
     for c in a['criteria'].values():
         if 'conditions' in c:
+            if c['trigger'].split(':')[-1] in ('recipe_crafted', 'crafter_recipe_crafted'): c['conditions'] = {'recipes' if k == 'recipe_id' else k: v for k, v in c['conditions'].items()}
             c['conditions'] = {k: cond(v) if k in CONTEXT and (isinstance(v, list) or 'condition' in v) else v for k, v in c['conditions'].items()}
             for k, v in c['conditions'].items():              # the short form: a bare entity predicate
                 if k in CONTEXT - {'location'} and isinstance(v, dict) and 'type' not in v and any(x in ENTITY for x in v):
