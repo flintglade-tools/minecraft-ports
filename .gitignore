@@ -1,10 +1,10 @@
-.gradle/
-build/
-run/
-*.class
-.idea/
 
-mods/*/pack/build/
-mods/*/pack/.beet_cache/
 .beet_cache/
+build/
+*.class
+.gradle/
+.idea/
+mods/*/pack/.beet_cache/
+mods/*/pack/build/
 __pycache__/
+run/

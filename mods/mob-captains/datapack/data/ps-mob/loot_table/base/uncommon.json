@@ -6,9 +6,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:golden_chestplate",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "target": "item_name",
               "name": {
                 "text": "S.W.A.T. Vest",
@@ -17,17 +17,18 @@
               }
             },
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:binding_curse": 1,
                 "minecraft:protection": {
+                  "type": "minecraft:uniform",
                   "min": 4,
                   "max": 7
                 }
               }
             },
             {
-              "function": "minecraft:set_lore",
+              "type": "minecraft:set_lore",
               "mode": "append",
               "lore": [
                 {
@@ -43,9 +44,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_pickaxe",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "target": "item_name",
               "name": {
                 "text": "Gem Magnet",
@@ -54,16 +55,17 @@
               }
             },
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:fortune": {
+                  "type": "minecraft:uniform",
                   "min": 2,
                   "max": 4
                 }
               }
             },
             {
-              "function": "minecraft:set_lore",
+              "type": "minecraft:set_lore",
               "mode": "append",
               "lore": [
                 {
@@ -79,9 +81,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_horse_armor",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "target": "item_name",
               "name": {
                 "text": "Tough Horse Armor",
@@ -90,16 +92,17 @@
               }
             },
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:protection": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 4
                 }
               }
             },
             {
-              "function": "minecraft:set_lore",
+              "type": "minecraft:set_lore",
               "mode": "append",
               "lore": [
                 {
@@ -115,9 +118,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_boots",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "target": "item_name",
               "name": {
                 "text": "Long Fall Boots",
@@ -126,16 +129,17 @@
               }
             },
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:feather_falling": {
+                  "type": "minecraft:uniform",
                   "min": 5,
                   "max": 6
                 }
               }
             },
             {
-              "function": "minecraft:set_lore",
+              "type": "minecraft:set_lore",
               "mode": "append",
               "lore": [
                 {
@@ -151,9 +155,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:golden_leggings",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "target": "item_name",
               "name": {
                 "text": "S.W.A.T. Pants",
@@ -162,17 +166,18 @@
               }
             },
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:binding_curse": 1,
                 "minecraft:protection": {
+                  "type": "minecraft:uniform",
                   "min": 4,
                   "max": 7
                 }
               }
             },
             {
-              "function": "minecraft:set_lore",
+              "type": "minecraft:set_lore",
               "mode": "append",
               "lore": [
                 {
@@ -188,9 +193,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:chainmail_boots",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "target": "item_name",
               "name": {
                 "text": "Soul Stepper",
@@ -199,9 +204,10 @@
               }
             },
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:soul_speed": {
+                  "type": "minecraft:uniform",
                   "min": 4,
                   "max": 5
                 },
@@ -209,7 +215,7 @@
               }
             },
             {
-              "function": "minecraft:set_lore",
+              "type": "minecraft:set_lore",
               "mode": "append",
               "lore": [
                 {
@@ -225,9 +231,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:diamond_boots",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "target": "item_name",
               "name": {
                 "text": "Winter Flippers",
@@ -236,20 +242,22 @@
               }
             },
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:frost_walker": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 2
                 },
                 "minecraft:depth_strider": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 3
                 }
               }
             },
             {
-              "function": "minecraft:set_lore",
+              "type": "minecraft:set_lore",
               "mode": "append",
               "lore": [
                 {
@@ -265,9 +273,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:turtle_helmet",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "target": "item_name",
               "name": {
                 "text": "Diving Helmet",
@@ -276,20 +284,22 @@
               }
             },
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:respiration": {
+                  "type": "minecraft:uniform",
                   "min": 2,
                   "max": 4
                 },
                 "minecraft:depth_strider": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 3
                 }
               }
             },
             {
-              "function": "minecraft:set_lore",
+              "type": "minecraft:set_lore",
               "mode": "append",
               "lore": [
                 {
@@ -305,9 +315,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:chainmail_chestplate",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "target": "item_name",
               "name": {
                 "text": "Bulletproof Vest",
@@ -316,16 +326,17 @@
               }
             },
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:projectile_protection": {
+                  "type": "minecraft:uniform",
                   "min": 4,
                   "max": 6
                 }
               }
             },
             {
-              "function": "minecraft:set_lore",
+              "type": "minecraft:set_lore",
               "mode": "append",
               "lore": [
                 {
@@ -341,9 +352,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_sword",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "target": "item_name",
               "name": {
                 "text": "Apocalypse",
@@ -352,20 +363,22 @@
               }
             },
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "enchantments": {
                 "minecraft:sharpness": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 5
                 },
                 "minecraft:smite": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 5
                 }
               }
             },
             {
-              "function": "minecraft:set_lore",
+              "type": "minecraft:set_lore",
               "mode": "append",
               "lore": [
                 {

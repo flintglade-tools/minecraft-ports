@@ -12,3 +12,4 @@ d['pack']['min_format'] = d['pack']['max_format'] = [129, 0]
 json.dump(d, open(p, 'w'), indent=2)
 P
 mkdir -p ../datapack && cp -r build/KeepSomeInventory/. ../datapack/
+python3 ../../../tools/upgrade_datapack.py ../datapack
