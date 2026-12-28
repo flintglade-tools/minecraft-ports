@@ -1,0 +1,43 @@
+name: build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      gradle_args:
+        description: Extra Gradle properties, for example -Pminecraft_version=26.5
+        default: ''
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 25 }
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build and unit tests
+        env: { GRADLE_ARGS: '${{ inputs.gradle_args }}' }
+        run: ./gradlew build $GRADLE_ARGS
+      - name: Test in a real client
+        env: { GRADLE_ARGS: '${{ inputs.gradle_args }}' }
+        run: xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew runClientGameTest --continue $GRADLE_ARGS
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: jars
+          path: |
+            mods/*/build/libs/*.jar
+            !mods/*/build/libs/*-sources.jar
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-output
+          path: |
+            mods/*/build/run/**/screenshots/**
+            mods/*/build/run/**/logs/latest.log
+            mods/*/build/run/**/crash-reports/**
+            mods/*/run/**/screenshots/**

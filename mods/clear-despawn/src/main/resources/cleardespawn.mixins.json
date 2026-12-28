@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "io.github.strikerrocker.cleardespawn.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ItemEntityRenderStateMixin", "ItemEntityRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

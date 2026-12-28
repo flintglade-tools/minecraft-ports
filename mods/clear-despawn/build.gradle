@@ -1,0 +1,15 @@
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'cleardespawn-test'
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	implementation "maven.modrinth:cloth-config:${cloth_config_version}"
+	compileOnly "maven.modrinth:modmenu:${modmenu_version}"
+	gametestImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}

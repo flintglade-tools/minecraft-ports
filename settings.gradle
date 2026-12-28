@@ -1,0 +1,8 @@
+pluginManagement {
+	repositories {
+		maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+		gradlePluginPortal()
+	}
+}
+rootProject.name = 'minecraft-ports'
+file('mods').eachDir { d -> if (new File(d, 'build.gradle').exists()) { include d.name; project(":${d.name}").projectDir = d } }
