@@ -13,7 +13,7 @@ public class BlinkPhotos implements FabricClientGameTest {
         if (!Photo.wanted()) return;
         try (Photo photo = new Photo(context, "blink")) {
             BlockPos b = photo.biome("minecraft:cherry_grove"), g = photo.ground(b.getX(), b.getZ());
-            photo.from(g.getX() + 0.5, g.getY() - 0.4, g.getZ() - 2.6, g.getX() + 0.5, g.getY() + 0.45, g.getZ() + 0.5);
+            photo.from(g.getX() + 0.5, g.getY() + 1.2, g.getZ() - 2.6, g.getX() + 0.5, g.getY() + 0.45, g.getZ() + 0.5);
             context.runOnClient(mc -> mc.options.fov().set(45));
             photo.settle();
             String[] items = {"diamond_sword", "golden_apple", "diamond", "ender_pearl", "netherite_pickaxe"};

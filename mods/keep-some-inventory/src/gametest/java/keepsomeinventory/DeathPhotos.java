@@ -25,7 +25,7 @@ public class DeathPhotos implements FabricClientGameTest {
             context.waitTicks(30);
             context.clickScreenButton("deathScreen.respawn");
             context.waitFor(mc -> mc.player != null && mc.player.isAlive());
-            photo.from(back.getX() + 0.5, back.getY(), back.getZ() + 1.5, g.getX() + 0.5, g.getY() - 0.4, g.getZ() + 0.5);
+            photo.from(back.getX() + 0.5, back.getY() + 1.62, back.getZ() + 1.5, g.getX() + 0.5, g.getY() + 0.4, g.getZ() + 0.5);
             photo.hud(true);
             photo.settle();
             context.waitTicks(200); // messages fade

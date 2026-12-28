@@ -84,8 +84,9 @@ public final class Photo implements AutoCloseable {
         context.waitTicks(160);
     }
 
+    /** Puts the eyes at the first point, looking at the second. */
     public void from(double x, double y, double z, double toX, double toY, double toZ) {
-        run("execute positioned " + x + " " + y + " " + z + " facing " + toX + " " + toY + " " + toZ + " run tp @p ~ ~ ~ ~ ~");
+        run("execute positioned " + x + " " + y + " " + z + " facing " + toX + " " + toY + " " + toZ + " run tp @p ~ ~-1.62 ~ ~ ~");
     }
 
     public void take(String name) { context.takeScreenshot(name); }
