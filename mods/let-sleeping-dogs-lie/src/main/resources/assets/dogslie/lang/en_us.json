@@ -1,0 +1,11 @@
+{
+  "text.autoconfig.letsleepingdogslie.title": "Let Sleeping Dogs Lie",
+  "text.autoconfig.letsleepingdogslie.option.dogsSpawnLying": "Dogs already sitting when they come into view are lying down",
+  "text.autoconfig.letsleepingdogslie.option.timeBeforeLie": "Time before lying down",
+  "text.autoconfig.letsleepingdogslie.option.timeBeforeLie.@Tooltip": "How long a dog sits first, in ticks. 20 ticks are a second.",
+  "text.autoconfig.letsleepingdogslie.option.rangeBeforeGettingUp": "How close someone must be for a dog to get up, in blocks",
+  "text.autoconfig.letsleepingdogslie.option.getsUpFor": "Gets up for",
+  "text.autoconfig.letsleepingdogslie.option.playSoundWhenLieStateChanges": "Whine when lying down, bark when getting up",
+  "text.autoconfig.letsleepingdogslie.option.enabledPoses": "Poses",
+  "text.autoconfig.letsleepingdogslie.option.enabledPoses.@Tooltip": "Remove the ones you don't want. If none is left that fits, any pose is used."
+}

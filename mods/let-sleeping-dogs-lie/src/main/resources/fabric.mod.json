@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "dogslie",
+  "version": "${version}",
+  "name": "Let Sleeping Dogs Lie",
+  "description": "Dogs that sit for a while lie down. iChun's mod for current Minecraft.",
+  "authors": ["iChun"],
+  "contributors": ["Flintglade (port)"],
+  "contact": {
+    "homepage": "https://github.com/flintglade-tools/minecraft-ports",
+    "sources": "https://github.com/flintglade-tools/minecraft-ports",
+    "issues": "https://github.com/flintglade-tools/minecraft-ports/issues"
+  },
+  "license": "LGPL-3.0-only",
+  "icon": "icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["me.ichun.mods.dogslie.LetSleepingDogsLie"],
+    "modmenu": ["me.ichun.mods.dogslie.ModMenuIntegration"]
+  },
+  "mixins": ["dogslie.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20",
+    "minecraft": "${minecraft_range}",
+    "java": ">=25",
+    "cloth-config2": ">=26.4"
+  },
+  "recommends": { "modmenu": "*" }
+}
