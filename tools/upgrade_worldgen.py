@@ -42,6 +42,7 @@ def tidy(o):
     for k in ('blocks', 'replaceable', 'root_replaceable'):
         if isinstance(out.get(k), str) and out[k][1:] in TAGS: out[k] = '#' + TAGS[out[k][1:]]
     if t == 'minecraft:weighted_state_provider': out['type'] = 'minecraft:weighted'
+    if t == 'minecraft:root_system': out = {'max_level_deviation': 0, 'level_test_distance': 0, **out}
     if 'dirt_provider' in out: out['below_trunk_provider'] = out.pop('dirt_provider'); out.pop('force_dirt', None)
     return out
 

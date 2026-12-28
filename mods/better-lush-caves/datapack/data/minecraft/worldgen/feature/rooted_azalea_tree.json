@@ -1,4 +1,6 @@
 {
+  "max_level_deviation": 0,
+  "level_test_distance": 0,
   "type": "minecraft:root_system",
   "hanging_root_state_provider": {
     "id": "minecraft:hanging_roots",
