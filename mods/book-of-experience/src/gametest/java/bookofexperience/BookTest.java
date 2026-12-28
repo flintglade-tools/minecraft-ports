@@ -36,10 +36,10 @@ public class BookTest implements FabricClientGameTest {
             context.waitTicks(10);
             context.getInput().resizeWindow(1600, 900);
             context.waitTicks(5);
-            context.getInput().pressKey(o -> o.keyUse);
-            context.waitForScreen(BookViewScreen.class);
-            context.waitTicks(5);
+            open(context);
             context.takeScreenshot("photo-page");
+            context.setScreen(() -> null);
+            context.waitTicks(5);
 
             expect(game, 40, 0, "new book");
             click(context, STORE_1);   expect(game, 39, 193, "store 1");
@@ -51,11 +51,9 @@ public class BookTest implements FabricClientGameTest {
             click(context, TAKE_30);   expect(game, 30, 1525, "take 30");
             click(context, TAKE_10);   expect(game, 40, 0, "take 10");
             click(context, STORE_ALL); expect(game, 0, 2920, "store all");
-            context.takeScreenshot("photo-stored");
             click(context, TAKE_ALL);  expect(game, 40, 0, "take all");
             click(context, TAKE_ALL);  expect(game, 40, 0, "take all from an empty book");
             click(context, STORE_ALL); expect(game, 0, 2920, "store all again");
-            context.setScreen(() -> null);
 
             // it works from the other hand too
             server.runCommand("item replace entity @p weapon.offhand from entity @p weapon.mainhand");
@@ -70,15 +68,26 @@ public class BookTest implements FabricClientGameTest {
         }
     }
 
+    static void open(ClientGameTestContext context) {
+        context.getInput().pressKey(o -> o.keyUse);
+        context.waitForScreen(BookViewScreen.class);
+        context.waitTicks(3);
+    }
+
+    /** Opens the book and clicks one line, which closes it again. */
     static void click(ClientGameTestContext context, int line) {
+        open(context);
         double[] at = context.computeOnClient(mc -> {
-            double scale = mc.getWindow().getGuiScale();
-            return new double[] {((mc.gui.screen().width - 192) / 2 + 36 + 58) * scale, (2 + 30 + line * 9 + 4) * scale};
+            var w = mc.getWindow();
+            double x = (w.getGuiScaledWidth() - 192) / 2 + 36 + 58, y = 2 + 30 + line * 9 + 4;
+            System.out.println("CLICK line " + line + ", window " + w.getScreenWidth() + "x" + w.getScreenHeight() + ", gui " + w.getGuiScaledWidth() + "x" + w.getGuiScaledHeight());
+            return new double[] {x * w.getScreenWidth() / w.getGuiScaledWidth(), y * w.getScreenHeight() / w.getGuiScaledHeight()};
         });
         context.getInput().setCursorPos(at[0], at[1]);
         context.waitTicks(1);
         context.getInput().pressMouse(0);
         context.waitTicks(8);
+        context.runOnClient(mc -> { if (mc.gui.screen() != null) throw new AssertionError("the click on line " + line + " did nothing"); });
     }
 
     static void expect(TestSingleplayerContext game, int levels, int stored, String when) {
