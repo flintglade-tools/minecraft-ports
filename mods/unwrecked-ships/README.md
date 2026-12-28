@@ -8,5 +8,8 @@ The game's shipwrecks as they looked before they sank, sailing the ocean. Every 
 
 It only has to be on the server. Ships appear in new chunks, so sail somewhere you haven't been.
 
+## Changed from the original
+Pillager and piglin crews stay aboard. Before, they vanished while you were still far away.
+
 ## Credit
 [Unwrecked Ships by Wpgradford and WightofShadows](https://modrinth.com/datapack/unwrecked-ships) (the Plus edition), brought to Minecraft 26.4. Same licence as the original: MIT.
