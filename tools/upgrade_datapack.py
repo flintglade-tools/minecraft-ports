@@ -10,15 +10,21 @@ Loot tables, item modifiers, predicates and advancement triggers:
   {"function": X, ...}      -> {"type": X, ...}
   value_check               -> int_value_check, with "range" renamed to "test"
   {"min": 1, "max": 3}      -> {"type": "minecraft:uniform", ...}  where a number is rolled (not in ranges)
+  exploration map targets   -> written as a tag, with the current tag names
   entity predicates         -> keys carry a namespace, "type" is "minecraft:entity_type"
+Functions: chat text in tellraw and title commands gets click_event and hover_event (JSON text only).
+pack.mcmeta: min_format and max_format 129.
 Files that are already in the new format are left alone.
 """
-import json, sys
+import json, re, sys
 from pathlib import Path
 
 ROLLED = {'rolls', 'bonus_rolls', 'count', 'levels', 'damage', 'value', 'amount', 'amplifier', 'duration'}
 ENTITY = {'components', 'distance', 'effects', 'entity_tags', 'equipment', 'flags', 'location', 'movement', 'movement_affected_by', 'nbt',
           'passenger', 'periodic_tick', 'predicates', 'slots', 'stepping_on', 'targeted_entity', 'team', 'vehicle'}
+
+TAGS = {'minecraft:on_woodland_explorer_maps': 'minecraft:on_woodland_mansion_maps', 'minecraft:on_ocean_explorer_maps': 'minecraft:on_ocean_monument_maps',
+        'minecraft:on_trial_chambers_maps': 'minecraft:on_buried_trial_chambers_maps'}
 
 def ns(name): return name if ':' in name else 'minecraft:' + name
 
@@ -66,6 +72,7 @@ def loot(o):
         elif k == 'functions': out['modifier'] = loot(v)
         elif k == 'enchantments' and isinstance(v, dict): out[k] = {ns(e): rolled(n) for e, n in v.items()}
         elif k in ROLLED: out[k] = rolled(v)
+        elif k == 'destination' and 'function' in o and not v.startswith('#'): out[k] = '#' + TAGS.get(ns(v), ns(v))   # exploration maps: always a tag before
         elif k in ('pools', 'entries', 'children', 'modifier', 'modifiers', 'on_pass', 'on_fail'): out[k] = loot(v)
         else: out[k] = v
     return out
@@ -83,6 +90,27 @@ def advancement(a):
                     c['conditions'][k] = {'type': 'minecraft:entity_properties', 'entity': 'this', 'predicate': entity(v)}
     return a
 
+EVENT = {'open_url': 'url', 'run_command': 'command', 'suggest_command': 'command', 'change_page': 'page', 'copy_to_clipboard': 'value'}
+
+def text(t):
+    """Chat text: clickEvent and hoverEvent were renamed, and so was the field that holds their content."""
+    if isinstance(t, list): return [text(x) for x in t]
+    if not isinstance(t, dict): return t
+    out = {}
+    for k, v in t.items():
+        if k == 'clickEvent':
+            field = EVENT[v['action']]; val = v['value']
+            out['click_event'] = {'action': v['action'], field: int(val) if field == 'page' else val}
+        elif k == 'hoverEvent' and v['action'] == 'show_text': out['hover_event'] = {'action': 'show_text', 'value': text(v.get('contents', v.get('value')))}
+        elif k in ('extra', 'with', 'separator'): out[k] = text(v)
+        else: out[k] = v
+    return out
+
+def line(l):
+    m = re.match(r'^(.*?\b(?:tellraw \S+|title \S+ (?:title|subtitle|actionbar)) )([\[{].*)$', l)
+    if not m or 'Event"' not in l: return l
+    return m[1] + json.dumps(text(json.loads(m[2])), ensure_ascii=False)
+
 KINDS = {'loot_table': loot, 'item_modifier': loot, 'predicate': cond, 'advancement': advancement}
 
 def main(root):
@@ -92,6 +120,15 @@ def main(root):
         if kind not in KINDS: continue
         old = json.loads(f.read_text()); new = KINDS[kind](old)
         if new != old: f.write_text(json.dumps(new, indent=2) + '\n'); n += 1; print('updated', f.relative_to(root))
+    for f in sorted(Path(root).glob('data/*/function/**/*.mcfunction')):
+        old = f.read_text(); new = '\n'.join(line(l) for l in old.split('\n'))
+        if new != old: f.write_text(new); n += 1; print('updated', f.relative_to(root))
+    meta = Path(root) / 'pack.mcmeta'
+    if meta.exists():
+        d = json.loads(meta.read_text()); p = d['pack']
+        if p.get('max_format') != [129, 0]:
+            d['pack'] = {'description': p.get('description', ''), 'min_format': [129, 0], 'max_format': [129, 0]}; d.pop('overlays', None)
+            meta.write_text(json.dumps(d, indent=2) + '\n'); n += 1; print('updated pack.mcmeta')
     print(n, 'files updated')
 
 if __name__ == '__main__': main(Path(sys.argv[1]))

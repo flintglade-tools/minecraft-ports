@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "ships",
+  "version": "${version}",
+  "name": "Ships",
+  "description": "Illager ships and fleets on the ocean, and illagers that take to boats. Port of EMD's data pack to current Minecraft.",
+  "authors": ["EMD"],
+  "contributors": ["Flintglade (port)"],
+  "contact": {
+    "homepage": "https://github.com/flintglade-tools/minecraft-ports",
+    "sources": "https://github.com/flintglade-tools/minecraft-ports",
+    "issues": "https://github.com/flintglade-tools/minecraft-ports/issues"
+  },
+  "license": "Apache-2.0",
+  "icon": "pack.png",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.20",
+    "minecraft": "${minecraft_range}",
+    "fabric-resource-loader-v1": "*"
+  }
+}

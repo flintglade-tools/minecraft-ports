@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "minecraft:vehicle": {
+      "minecraft:entity_type": "minecraft:oak_boat",
+      "minecraft:nbt": "{Tags:[\"ships.boat\"]}"
+    }
+  }
+}

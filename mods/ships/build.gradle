@@ -1,0 +1,24 @@
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'ships-test'
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+sourceSets.main.resources.srcDir 'datapack'
+
+// The same files as a plain datapack, for worlds and servers without Fabric
+def datapack = tasks.register('datapack', Zip) {
+	from 'datapack'
+	from 'LICENSE'
+	archiveFileName = "ships-datapack-${project.version}.zip"
+	destinationDirectory = layout.buildDirectory.dir('libs')
+}
+assemble.dependsOn datapack
