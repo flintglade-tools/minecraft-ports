@@ -9,6 +9,7 @@ Open-source Minecraft mods and datapacks for the current version of the game. Ea
 | [Book of Experience](mods/book-of-experience) | [PuckiSilver](https://github.com/PuckiSilver) | 26.4 to 26.4.1, Fabric or datapack | A book that keeps your experience |
 | [ClearDespawn](mods/clear-despawn) | [StrikerRocker](https://github.com/StrikerRockers-Mods/ClearDespawn) | 26.4 to 26.4.1, Fabric | Dropped items blink before they despawn |
 | [Keep Some Inventory](mods/keep-some-inventory) | [PuckiSilver](https://github.com/PuckiSilver/KeepSomeInventory) | 26.4 to 26.4.1, Fabric or datapack | You keep weapons, tools and armor when you die, the rest drops |
+| [Let Sleeping Dogs Lie](mods/let-sleeping-dogs-lie) | [iChun](https://github.com/iChun/LetSleepingDogsLie) | 26.4 to 26.4.1, Fabric | Sitting dogs lie down after a while |
 | [Mob Captains](mods/mob-captains) | [PuckiSilver](https://github.com/PuckiSilver/MobCaptains) | 26.4 to 26.4.1, Fabric or datapack | Rare, stronger mobs that drop special gear |
 | [Ships](mods/ships) | [EMD](https://github.com/EMD0123/Ships) | 26.4 to 26.4.1, Fabric or datapack | Illager ships and fleets on the ocean, illagers in boats |
 | [Trims Expanded](mods/trims-expanded) | [Omniv](https://modrinth.com/datapack/trims-expanded) | 26.4 to 26.4.1, Fabric | 16 more armor trim materials, 9 more patterns, trims on elytra |

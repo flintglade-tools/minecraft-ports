@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "me.ichun.mods.dogslie.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["AdultWolfModelMixin", "BabyWolfModelMixin", "WolfMixin", "WolfModelMixin", "WolfRenderStateMixin", "WolfRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
