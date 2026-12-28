@@ -49,11 +49,10 @@ subprojects {
 	def neoforgeCode = file('src/neoforge').isDirectory()
 	if (neoforgeCode) {
 		configurations { neoforgeApi { transitive = false } }
-		def fml = providers.gradleProperty('neoforge_loader_version').get(), bus = providers.gradleProperty('neoforge_bus_version').get()
 		dependencies {
 			neoforgeApi "net.neoforged:neoforge:${neoforge_version}:universal"
-			neoforgeApi "net.neoforged.fancymodloader:loader:${fml}"
-			neoforgeApi "net.neoforged:bus:${bus}"
+			neoforgeApi "net.neoforged.fancymodloader:loader:${neoforge_loader_version}"
+			neoforgeApi "net.neoforged:mergetool:2.0.0:api"
 		}
 		sourceSets {
 			neoforge { compileClasspath += main.output + main.compileClasspath + configurations.neoforgeApi }
