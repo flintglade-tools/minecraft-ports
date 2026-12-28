@@ -30,7 +30,7 @@ public final class Photo implements AutoCloseable {
             s.setGameMode(SelectedGameMode.CREATIVE);
             s.setAllowCommands(true);
         }).create();
-        context.runOnClient(mc -> { mc.options.renderDistance().set(12); mc.options.fov().set(70); });
+        context.runOnClient(mc -> { mc.options.renderDistance().set(10); mc.options.fov().set(70); });
         run("gamerule advance_time false", "gamerule advance_weather false", "gamerule spawn_mobs false", "gamerule send_command_feedback false",
             "time set noon", "weather clear", "difficulty normal", "gamemode spectator @p");
         hud();
@@ -70,7 +70,7 @@ public final class Photo implements AutoCloseable {
 
     public void settle() {
         context.waitTicks(40);
-        game.getConnection().waitForChunksRender();
+        game.getConnection().waitForChunksRender(20 * 60 * 10);
         context.waitTicks(20);
     }
 
