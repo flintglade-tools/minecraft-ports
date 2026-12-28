@@ -12,35 +12,52 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
+    outputs:
+      mods: ${{ steps.mods.outputs.mods }}
     steps:
       - uses: actions/checkout@v7
+      - id: mods
+        env: { ONLY: "${{ inputs.only }}" }
+        run: echo "mods=$(for d in mods/*/build.gradle; do basename "$(dirname "$d")"; done | jq -Rsc --arg only "$ONLY" 'split("\n") | map(select(. != "" and ($only == "" or . == $only)))')" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 25 }
       - uses: gradle/actions/setup-gradle@v6
       - name: Build and unit tests
         run: ./gradlew build
-      - name: Software OpenGL and Vulkan
-        run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers
-      - name: Test in a real client
-        timeout-minutes: ${{ inputs.photos && 40 || 20 }}
-        env: { LIBGL_ALWAYS_SOFTWARE: 1, PHOTOS: "${{ inputs.photos && '1' || '0' }}", ONLY: "${{ inputs.only }}" }
-        run: xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' ./gradlew "${ONLY:+:$ONLY:}runClientGameTest" --continue
-      - name: No datapack function or loot table may fail to load
-        run: |
-          ! grep -rhE "Failed to load function|Couldn't (parse|load) (data|element|loot|tag)|Failed to parse .* from pack" mods/*/build/run/*/logs/latest.log
       - uses: actions/upload-artifact@v7
-        if: always()
         with:
           name: jars
           path: |
             mods/*/build/libs/*.jar
             mods/*/build/libs/*.zip
             !mods/*/build/libs/*-sources.jar
+  play:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: ${{ fromJSON(needs.build.outputs.mods) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 25 }
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Software OpenGL and Vulkan
+        run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers
+      - name: Test in a real client
+        timeout-minutes: ${{ inputs.photos && 40 || 20 }}
+        env: { LIBGL_ALWAYS_SOFTWARE: 1, PHOTOS: "${{ inputs.photos && '1' || '0' }}", MOD: "${{ matrix.mod }}" }
+        run: xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' ./gradlew ":$MOD:runClientGameTest"
+      - name: No datapack function or loot table may fail to load
+        run: |
+          ! grep -rhE "Failed to load function|Couldn't (parse|load) (data|element|loot|tag)|Failed to parse .* from pack" mods/*/build/run/*/logs/latest.log
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: test-output
+          name: test-output-${{ matrix.mod }}
           path: |
             mods/*/build/run/**/screenshots/**
             mods/*/build/run/**/logs/latest.log
