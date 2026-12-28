@@ -5,7 +5,7 @@ Dogs that have been sitting for 15 seconds lie down. There are ten poses to mix,
 It runs on your client only and works on any server.
 
 ## Settings
-Open them from Mod Menu, or edit `config/letsleepingdogslie.toml`.
+Open them from Mod Menu or NeoForge's mod list, or edit `config/letsleepingdogslie.toml`.
 
 - **timeBeforeLie** (300): how long a dog sits first, in ticks. 20 ticks are a second
 - **rangeBeforeGettingUp** (3): how close someone must be, in blocks
@@ -15,7 +15,8 @@ Open them from Mod Menu, or edit `config/letsleepingdogslie.toml`.
 - **enabledPoses**: remove the ones you don't want
 
 ## Install
-Needs Fabric and Cloth Config. Mod Menu is optional.
+- **Fabric:** put the `fabric` jar in `mods`. It needs [Cloth Config](https://modrinth.com/mod/cloth-config). [Mod Menu](https://modrinth.com/mod/modmenu) is optional.
+- **NeoForge:** put the `neoforge` jar in `mods`. It needs [Cloth Config](https://modrinth.com/mod/cloth-config).
 
 ## Changed from the original
 - It no longer needs iChunUtil. Settings start fresh.
