@@ -1,5 +1,6 @@
 package bookofexperience;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -80,15 +81,13 @@ public class BookTest implements FabricClientGameTest {
         double[] at = context.computeOnClient(mc -> {
             var w = mc.getWindow();
             double x = (w.getGuiScaledWidth() - 192) / 2 + 36 + 58, y = 2 + 30 + line * 9 + 4;
-            System.out.println("CLICK line " + line + ", window " + w.getScreenWidth() + "x" + w.getScreenHeight() + ", gui " + w.getGuiScaledWidth() + "x" + w.getGuiScaledHeight());
             return new double[] {x * w.getScreenWidth() / w.getGuiScaledWidth(), y * w.getScreenHeight() / w.getGuiScaledHeight()};
         });
         context.getInput().setCursorPos(at[0], at[1]);
         context.waitTicks(1);
-        context.getInput().pressMouse(0);
+        context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
         context.waitTicks(8);
-        context.takeScreenshot("click-" + line);
-        context.runOnClient(mc -> { if (mc.gui.screen() != null) throw new AssertionError("the click on line " + line + " left " + mc.gui.screen() + " open: " + mc.gui.screen().getTitle().getString() + " " + mc.gui.screen().getNarrationMessage().getString()); });
+        context.runOnClient(mc -> { if (mc.gui.screen() != null) throw new AssertionError("the click on line " + line + " did nothing"); });
     }
 
     static void expect(TestSingleplayerContext game, int levels, int stored, String when) {
