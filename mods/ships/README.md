@@ -15,4 +15,5 @@ Run `/function ships:gamerules` as an operator and click a setting: how many boa
 
 ## What changed in the port
 - Works with Minecraft 26.4: loot tables, predicates, treasure maps and the clickable settings use the new formats.
-- Nothing about the ships, their loot or the boats was changed on purpose.
+- Illagers use boats again. A boat now only counts a player as its driver, so the original takes every illager's boat for an empty one and removes it.
+- The ships, their loot and the settings are the same.

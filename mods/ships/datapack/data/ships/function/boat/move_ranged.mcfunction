@@ -1,4 +1,4 @@
-execute on controller on target at @s run summon minecraft:area_effect_cloud ~ ~ ~ {Tags:["ships.boatai.target"]}
+execute on passengers as @s[type=#ships:uses_boat] on target at @s run summon minecraft:area_effect_cloud ~ ~ ~ {Tags:["ships.boatai.target"]}
 #execute unless entity @e[tag=ships.boatai.move] run summon minecraft:area_effect_cloud ~ ~ ~ {Tags:["ships.boatai.move"],UUID: [I; -1749676208, -1994374703, -1688928836, 497361216]}
 execute unless entity @e[tag=ships.boatai.move] run summon minecraft:area_effect_cloud ~ ~ ~ {Tags:["ships.boatai.move"]}
 tp @e[tag=ships.boatai.move,limit=1,sort=nearest] @s
