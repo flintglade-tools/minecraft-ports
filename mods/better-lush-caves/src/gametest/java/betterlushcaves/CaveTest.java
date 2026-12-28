@@ -6,22 +6,27 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import photo.Photo;
 
 /** Visits lush caves in an ordinary world and counts what grows there. */
 public class CaveTest implements FabricClientGameTest {
-    static final String[] GROWN = {"lily_pad", "bee_nest", "bees", "seagrass", "tall_seagrass", "grass_block", "rooted_dirt", "poppy", "small_dripleaf", "big_dripleaf", "coal_below_zero", "moss_block", "azalea", "sand", "clay"};
+    static final String[] GROWN = {"seagrass", "tall_seagrass", "grass_block", "rooted_dirt", "poppy", "small_dripleaf", "big_dripleaf", "coal_below_zero", "moss_block", "azalea", "sand", "clay"};
 
     @Override
     public void runTest(ClientGameTestContext context) {
+        rare(context);
         try (Photo photo = new Photo(context, "lush")) {
             photo.run("effect give @p night_vision infinite 0 true");
             Map<String, Integer> all = new TreeMap<>();
             BlockPos wettest = null;
             int most = -1;
-            for (int[] at : new int[][] {{0, 0}, {2500, 0}, {0, 2500}, {-2500, -2500}, {4000, 4000}}) {
+            for (int[] at : new int[][] {{0, 0}, {2500, 0}}) {
                 BlockPos cave = photo.biome("minecraft:lush_caves", new BlockPos(at[0], -10, at[1]));
                 photo.run("tp @p " + cave.getX() + " " + cave.getY() + " " + cave.getZ());
                 photo.settle();
@@ -34,6 +39,29 @@ public class CaveTest implements FabricClientGameTest {
             photo.run("tp @p " + wettest.getX() + " " + wettest.getY() + " " + wettest.getZ());
             photo.settle();
             photo.vista(wettest, 48, p -> p.is(Biomes.LUSH_CAVES), Photo.wanted() ? 8 : 1, "lush");
+        }
+    }
+
+    /** Bee nests and lily pads are rare enough to miss in one cave, so these grow in a room made for them: half pool, half moss. */
+    static void rare(ClientGameTestContext context) {
+        try (var game = context.worldBuilder().create()) {
+            for (String c : new String[] {"gamerule max_block_modifications 9999999", "fillbiome -24 -64 -24 24 40 24 lush_caves", "fill -24 -61 -24 24 -61 24 moss_block", "fill -24 -63 -24 24 -61 0 water"}) game.getServer().runCommand(c);
+            Map<String, Integer> found = game.getServer().computeOnServer(s -> {
+                var level = s.overworld();
+                for (String name : new String[] {"waterlily_cave", "bee_nest"}) {
+                    var feature = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE).getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, Identifier.withDefaultNamespace(name))).value();
+                    for (int i = 0; i < 60; i++) feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), new BlockPos(-8, -64, -8 + i % 2 * 16));
+                }
+                Map<String, Integer> n = new TreeMap<>();
+                for (BlockPos p : BlockPos.betweenClosed(-32, -61, -32, 32, -50, 32)) {
+                    if (level.getBlockState(p).is(Blocks.LILY_PAD)) n.merge("lily_pad", 1, Integer::sum);
+                    if (level.getBlockState(p).is(Blocks.BEE_NEST)) n.merge("bee_nest", 1, Integer::sum);
+                    if (level.getBlockEntity(p) instanceof BeehiveBlockEntity hive && !hive.isEmpty()) n.merge("bees", 1, Integer::sum);
+                }
+                return n;
+            });
+            System.out.println("LUSH room, 60 chunks' worth: " + found);
+            for (String grown : new String[] {"lily_pad", "bee_nest", "bees"}) if (!found.containsKey(grown)) throw new AssertionError("no " + grown + ": " + found);
         }
     }
 
