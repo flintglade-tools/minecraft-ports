@@ -64,7 +64,8 @@ public class FightTest implements FabricClientGameTest {
             }));
             System.out.println("FIGHT nether star after " + star + " ticks");
 
-            for (String c : new String[] {"kill @e[type=!player]", "clear @p", "gamemode survival @p", "tp @p 0 -60 0 0 0", "effect give @p resistance 60 4 true", "function wither_rework:give/soul_rocker", "summon husk 0 -60 6 {NoAI:1b}"}) server.runCommand("execute as @p at @s run " + c);
+            // the wither leaves craters, so the target gets fresh ground
+            for (String c : new String[] {"kill @e[type=!player]", "fill -8 -63 -4 8 -61 12 dirt", "fill -8 -60 -4 8 -50 12 air", "clear @p", "gamemode survival @p", "tp @p 0 -60 0 0 0", "effect give @p resistance 60 4 true", "function wither_rework:give/soul_rocker", "summon husk 0 -60 6 {NoAI:1b}"}) server.runCommand("execute as @p at @s run " + c);
             context.waitTicks(20);
             context.takeScreenshot("photo-weapon");
             context.getInput().holdKey(o -> o.keyUse);
