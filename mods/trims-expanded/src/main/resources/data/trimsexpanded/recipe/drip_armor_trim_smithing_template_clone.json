@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "dripTrim",
+  "pattern": [
+    "#B#",
+    "#E#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:diamond",
+    "E": "minecraft:emerald_block",
+    "B": "minecraft:burn_pottery_sherd"
+  },
+  "result": {
+    "id": "minecraft:burn_pottery_sherd",
+    "count": 2,
+    "components": {
+      "minecraft:custom_name": {
+        "translate": "trim_pattern.trimsexpanded.drip",
+        "color": "aqua",
+        "italic": false
+      },
+      "minecraft:item_model": "trimsexpanded:drip_armor_trim_smithing_template",
+      "minecraft:lore": [
+        {
+          "translate": "item.minecraft.drip_armor_trim_smithing_template",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": " ",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "translate": "item.minecraft.smithing_template.applies_to",
+          "color": "gray",
+          "italic": false
+        },
+        [
+          {
+            "text": " ",
+            "color": "gray",
+            "italic": false
+          },
+          {
+            "translate": "item.minecraft.smithing_template.armor_trim.applies_to",
+            "color": "blue",
+            "italic": false
+          }
+        ],
+        {
+          "translate": "item.minecraft.smithing_template.ingredients",
+          "color": "gray",
+          "italic": false
+        },
+        [
+          {
+            "text": " ",
+            "color": "gray",
+            "italic": false
+          },
+          {
+            "translate": "item.minecraft.smithing_template.armor_trim.ingredients",
+            "color": "blue",
+            "italic": false
+          }
+        ]
+      ]
+    }
+  }
+}

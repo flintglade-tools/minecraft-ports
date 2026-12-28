@@ -1,0 +1,72 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#F#",
+    "#S#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:diamond",
+    "F": "minecraft:friend_pottery_sherd",
+    "S": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "minecraft:friend_pottery_sherd",
+    "count": 2,
+    "components": {
+      "minecraft:custom_name": {
+        "translate": "trim_pattern.trimsexpanded.plated",
+        "color": "yellow",
+        "italic": false
+      },
+      "minecraft:item_model": "trimsexpanded:plated_armor_trim_smithing_template",
+      "minecraft:lore": [
+        {
+          "translate": "item.minecraft.plated_armor_trim_smithing_template",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": " ",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "translate": "item.minecraft.smithing_template.applies_to",
+          "color": "gray",
+          "italic": false
+        },
+        [
+          {
+            "text": " ",
+            "color": "gray",
+            "italic": false
+          },
+          {
+            "translate": "item.minecraft.smithing_template.armor_trim.applies_to",
+            "color": "blue",
+            "italic": false
+          }
+        ],
+        {
+          "translate": "item.minecraft.smithing_template.ingredients",
+          "color": "gray",
+          "italic": false
+        },
+        [
+          {
+            "text": " ",
+            "color": "gray",
+            "italic": false
+          },
+          {
+            "translate": "item.minecraft.smithing_template.armor_trim.ingredients",
+            "color": "blue",
+            "italic": false
+          }
+        ]
+      ]
+    }
+  }
+}

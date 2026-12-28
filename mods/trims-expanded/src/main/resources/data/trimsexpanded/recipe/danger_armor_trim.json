@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_trim",
+  "addition": "#minecraft:trim_materials",
+  "base": "#minecraft:trimmable_armor",
+  "pattern": "trimsexpanded:danger",
+  "template": "minecraft:danger_pottery_sherd"
+}

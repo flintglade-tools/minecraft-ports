@@ -1,0 +1,13 @@
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'trims-expanded-test'
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}

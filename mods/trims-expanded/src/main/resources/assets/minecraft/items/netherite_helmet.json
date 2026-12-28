@@ -1,0 +1,201 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_quartz_trim"
+        },
+        "when": "minecraft:quartz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_iron_trim"
+        },
+        "when": "minecraft:iron"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_netherite_trim"
+        },
+        "when": "minecraft:netherite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_redstone_trim"
+        },
+        "when": "minecraft:redstone"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_copper_trim"
+        },
+        "when": "minecraft:copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_gold_trim"
+        },
+        "when": "minecraft:gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_emerald_trim"
+        },
+        "when": "minecraft:emerald"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_diamond_trim"
+        },
+        "when": "minecraft:diamond"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_lapis_trim"
+        },
+        "when": "minecraft:lapis"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_amethyst_trim"
+        },
+        "when": "minecraft:amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_helmet_resin_trim"
+        },
+        "when": "minecraft:resin"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_amberpotato_trim"
+        },
+        "when": "trimsexpanded:amberpotato"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_armadillo_trim"
+        },
+        "when": "trimsexpanded:armadillo"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_breeze_trim"
+        },
+        "when": "trimsexpanded:breeze"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_chorus_trim"
+        },
+        "when": "trimsexpanded:chorus"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_coal_trim"
+        },
+        "when": "trimsexpanded:coal"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_dragon_trim"
+        },
+        "when": "trimsexpanded:dragon"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_echo_trim"
+        },
+        "when": "trimsexpanded:echo"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_ender_trim"
+        },
+        "when": "trimsexpanded:ender"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_flame_trim"
+        },
+        "when": "trimsexpanded:flame"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_glowstone_trim"
+        },
+        "when": "trimsexpanded:glowstone"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_leather_trim"
+        },
+        "when": "trimsexpanded:leather"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_netherbrick_trim"
+        },
+        "when": "trimsexpanded:netherbrick"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_prismarine_trim"
+        },
+        "when": "trimsexpanded:prismarine"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_rabbit_trim"
+        },
+        "when": "trimsexpanded:rabbit"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_rainbow_trim"
+        },
+        "when": "trimsexpanded:rainbow"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "trimsexpanded:item/netherite_helmet_slime_trim"
+        },
+        "when": "trimsexpanded:slime"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_helmet"
+    },
+    "property": "minecraft:trim_material"
+  }
+}

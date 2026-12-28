@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:adventure/trim_with_any_armor_pattern",
+  "display": {
+    "icon": {
+      "id": "minecraft:friend_pottery_sherd",
+      "components": {
+        "minecraft:item_model": "trimsexpanded:plated_armor_trim_smithing_template"
+      }
+    },
+    "title": {
+      "translate": "advancements.adventure.craft_hidden_armor_trim.title"
+    },
+    "description": {
+      "translate": "advancements.adventure.craft_hidden_armor_trim.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "drip": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "trimsexpanded:drip_armor_trim_smithing_template"
+      }
+    },
+    "suspicious": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "trimsexpanded:suspicious_armor_trim_smithing_template"
+      }
+    },
+    "pride": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "trimsexpanded:pride_armor_trim_smithing_template"
+      }
+    }
+  },
+  "sends_telemetry_event": true
+}

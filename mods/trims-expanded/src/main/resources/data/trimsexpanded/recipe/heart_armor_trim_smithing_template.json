@@ -1,0 +1,72 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#S#",
+    "#P#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:diamond",
+    "P": "minecraft:pink_concrete",
+    "S": "minecraft:heart_pottery_sherd"
+  },
+  "result": {
+    "id": "minecraft:heart_pottery_sherd",
+    "count": 2,
+    "components": {
+      "minecraft:custom_name": {
+        "translate": "trim_pattern.trimsexpanded.heart",
+        "color": "yellow",
+        "italic": false
+      },
+      "minecraft:item_model": "trimsexpanded:heart_armor_trim_smithing_template",
+      "minecraft:lore": [
+        {
+          "translate": "item.minecraft.heart_armor_trim_smithing_template",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": " ",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "translate": "item.minecraft.smithing_template.applies_to",
+          "color": "gray",
+          "italic": false
+        },
+        [
+          {
+            "text": " ",
+            "color": "gray",
+            "italic": false
+          },
+          {
+            "translate": "item.minecraft.smithing_template.armor_trim.applies_to",
+            "color": "blue",
+            "italic": false
+          }
+        ],
+        {
+          "translate": "item.minecraft.smithing_template.ingredients",
+          "color": "gray",
+          "italic": false
+        },
+        [
+          {
+            "text": " ",
+            "color": "gray",
+            "italic": false
+          },
+          {
+            "translate": "item.minecraft.smithing_template.armor_trim.ingredients",
+            "color": "blue",
+            "italic": false
+          }
+        ]
+      ]
+    }
+  }
+}

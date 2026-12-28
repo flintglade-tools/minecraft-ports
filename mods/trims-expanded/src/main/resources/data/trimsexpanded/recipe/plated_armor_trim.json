@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_trim",
+  "addition": "#minecraft:trim_materials",
+  "base": "#minecraft:trimmable_armor",
+  "pattern": "trimsexpanded:plated",
+  "template": "minecraft:friend_pottery_sherd"
+}

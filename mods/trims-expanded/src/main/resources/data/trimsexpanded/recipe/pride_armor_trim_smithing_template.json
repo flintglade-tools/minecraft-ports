@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "prideTrim",
+  "pattern": [
+    "#H#",
+    "#G#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:diamond",
+    "G": "minecraft:gold_block",
+    "H": "minecraft:heart_of_the_sea"
+  },
+  "result": {
+    "id": "minecraft:arms_up_pottery_sherd",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": {
+        "translate": "trim_pattern.trimsexpanded.pride",
+        "color": "aqua",
+        "italic": false
+      },
+      "minecraft:item_model": "trimsexpanded:pride_armor_trim_smithing_template",
+      "minecraft:lore": [
+        {
+          "translate": "item.minecraft.pride_armor_trim_smithing_template",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": " ",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "translate": "item.minecraft.smithing_template.applies_to",
+          "color": "gray",
+          "italic": false
+        },
+        [
+          {
+            "text": " ",
+            "color": "gray",
+            "italic": false
+          },
+          {
+            "translate": "item.minecraft.smithing_template.armor_trim.applies_to",
+            "color": "blue",
+            "italic": false
+          }
+        ],
+        {
+          "translate": "item.minecraft.smithing_template.ingredients",
+          "color": "gray",
+          "italic": false
+        },
+        [
+          {
+            "text": " ",
+            "color": "gray",
+            "italic": false
+          },
+          {
+            "translate": "item.minecraft.smithing_template.armor_trim.ingredients",
+            "color": "blue",
+            "italic": false
+          }
+        ]
+      ]
+    }
+  }
+}

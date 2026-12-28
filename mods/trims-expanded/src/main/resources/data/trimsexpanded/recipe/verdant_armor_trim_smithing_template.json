@@ -1,0 +1,72 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#S#",
+    "#P#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:diamond",
+    "S": "minecraft:snort_pottery_sherd",
+    "P": "minecraft:packed_mud"
+  },
+  "result": {
+    "id": "minecraft:snort_pottery_sherd",
+    "count": 2,
+    "components": {
+      "minecraft:custom_name": {
+        "translate": "trim_pattern.trimsexpanded.verdant",
+        "color": "yellow",
+        "italic": false
+      },
+      "minecraft:item_model": "trimsexpanded:verdant_armor_trim_smithing_template",
+      "minecraft:lore": [
+        {
+          "translate": "item.minecraft.verdant_armor_trim_smithing_template",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": " ",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "translate": "item.minecraft.smithing_template.applies_to",
+          "color": "gray",
+          "italic": false
+        },
+        [
+          {
+            "text": " ",
+            "color": "gray",
+            "italic": false
+          },
+          {
+            "translate": "item.minecraft.smithing_template.armor_trim.applies_to",
+            "color": "blue",
+            "italic": false
+          }
+        ],
+        {
+          "translate": "item.minecraft.smithing_template.ingredients",
+          "color": "gray",
+          "italic": false
+        },
+        [
+          {
+            "text": " ",
+            "color": "gray",
+            "italic": false
+          },
+          {
+            "translate": "item.minecraft.smithing_template.armor_trim.ingredients",
+            "color": "blue",
+            "italic": false
+          }
+        ]
+      ]
+    }
+  }
+}

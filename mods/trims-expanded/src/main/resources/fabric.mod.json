@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "trims-expanded",
+  "version": "${version}",
+  "name": "Trims Expanded",
+  "description": "Sixteen more armor trim materials, nine more patterns, and trims on elytra. Omniv's data pack for current Minecraft.",
+  "authors": [
+    "Omniv"
+  ],
+  "contributors": [
+    "Flintglade (port)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/flintglade-tools/minecraft-ports",
+    "sources": "https://github.com/flintglade-tools/minecraft-ports",
+    "issues": "https://github.com/flintglade-tools/minecraft-ports/issues"
+  },
+  "license": "MIT",
+  "icon": "pack.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "trimsexpanded.TrimsExpanded"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20",
+    "minecraft": "${minecraft_range}",
+    "fabric-resource-loader-v1": "*",
+    "fabric-item-api-v1": "*"
+  }
+}
