@@ -54,6 +54,7 @@ until('Done (', 400)
 faults, asked = [], 0
 for asked, command in enumerate(commands(), 1):
     answer = ask(command, asked)
+    if command.startswith('locate structure') and 'Could not find' in ' '.join(answer): answer = ask('execute in minecraft:the_nether run ' + command, f'{asked} in the nether')
     if any(BAD.search(l) for l in answer): faults.append(f'{command}: {" / ".join(answer)}')
 if port == 'better-lush-caves':   # it changes a biome the game already has, so look at one: grass grows down there only with the port
     x, y, z = map(int, re.search(r'\[(-?\d+), (-?\d+), (-?\d+)\]', ' '.join(ask('locate biome minecraft:lush_caves', 'where'))).groups())
