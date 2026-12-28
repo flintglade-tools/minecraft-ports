@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Wither Rework Version 1.0.0",
+    "min_format": [
+      129,
+      0
+    ],
+    "max_format": [
+      129,
+      0
+    ]
+  }
+}

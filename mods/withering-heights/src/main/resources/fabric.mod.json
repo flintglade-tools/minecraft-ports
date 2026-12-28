@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "withering-heights",
+  "version": "${version}",
+  "name": "Withering Heights",
+  "description": "A harder Wither: two phases, five new attacks, a death animation and a weapon made from its star. sleeptalker's data pack for current Minecraft.",
+  "authors": [
+    "sleeptalker"
+  ],
+  "contributors": [
+    "Flintglade (port)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/flintglade-tools/minecraft-ports",
+    "sources": "https://github.com/flintglade-tools/minecraft-ports",
+    "issues": "https://github.com/flintglade-tools/minecraft-ports/issues"
+  },
+  "license": "MIT",
+  "icon": "pack.png",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.20",
+    "minecraft": "${minecraft_range}",
+    "fabric-resource-loader-v1": "*"
+  }
+}

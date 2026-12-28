@@ -19,7 +19,7 @@ public class ShipPhotos implements FabricClientGameTest {
                 int far = kind.equals("ship") ? 34 : 70, up = kind.equals("ship") ? 14 : 34;
                 photo.run("tp @p " + p.getX() + " 90 " + p.getZ());
                 photo.settle();
-                photo.context.waitTicks(100);
+                
                 int[][] corners = {{1, 1}, {1, -1}, {-1, -1}, {-1, 1}};
                 for (int i = 0; i < 4; i++) {
                     photo.from(p.getX() + corners[i][0] * far, 63 + up, p.getZ() + corners[i][1] * far, p.getX() + 8, 68, p.getZ() + 8);

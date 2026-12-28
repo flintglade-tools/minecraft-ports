@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{soul_rocker:1b}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wither_rework:item/soul_rocker/trigger"
+  }
+}

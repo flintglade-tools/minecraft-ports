@@ -17,7 +17,7 @@ public class CaveTest implements FabricClientGameTest {
             BlockPos cave = photo.biome("minecraft:lush_caves");
             photo.run("tp @p " + cave.getX() + " " + cave.getY() + " " + cave.getZ(), "effect give @p night_vision infinite 0 true");
             photo.settle();
-            context.waitTicks(200);
+            context.waitTicks(40);
             Map<String, Integer> found = new TreeMap<>();
             photo.game.getServer().runOnServer(s -> {
                 var level = s.overworld();

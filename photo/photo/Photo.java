@@ -30,7 +30,7 @@ public final class Photo implements AutoCloseable {
             s.setGameMode(SelectedGameMode.CREATIVE);
             s.setAllowCommands(true);
         }).create();
-        context.runOnClient(mc -> { mc.options.renderDistance().set(10); mc.options.fov().set(70); });
+        context.runOnClient(mc -> { mc.options.renderDistance().set(8); mc.options.fov().set(70); });
         run("gamerule advance_time false", "gamerule advance_weather false", "gamerule spawn_mobs false", "gamerule send_command_feedback false",
             "time set noon", "weather clear", "difficulty normal", "gamemode spectator @p");
         hud();
@@ -68,10 +68,18 @@ public final class Photo implements AutoCloseable {
         return game.getServer().computeOnServer(s -> s.overworld().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)));
     }
 
+    /** Waits until the land around the player is there, then a little longer for it to be drawn. */
     public void settle() {
-        context.waitTicks(40);
-        game.getConnection().waitForChunksRender(20 * 60 * 10);
-        context.waitTicks(20);
+        for (int t = 0; t < 1200; t += 20) {
+            context.waitTicks(20);
+            boolean there = context.computeOnClient(mc -> {
+                int x = mc.player.blockPosition().getX() >> 4, z = mc.player.blockPosition().getZ() >> 4;
+                for (int dx = -7; dx <= 7; dx++) for (int dz = -7; dz <= 7; dz++) if (!mc.level.getChunkSource().hasChunk(x + dx, z + dz)) return false;
+                return true;
+            });
+            if (there) break;
+        }
+        context.waitTicks(160);
     }
 
     public void from(double x, double y, double z, double toX, double toY, double toZ) {
