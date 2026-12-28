@@ -13,6 +13,15 @@ subprojects {
 			forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
 			filter { includeGroup 'maven.modrinth' }
 		}
+		exclusiveContent {
+			forRepository {
+				maven {
+					name = 'NeoForge'; url = 'https://maven.neoforged.net/releases'
+					metadataSources { mavenPom(); ignoreGradleMetadataRedirection() }
+				}
+			}
+			filter { includeGroupAndSubgroups 'net.neoforged' }
+		}
 	}
 
 	dependencies {
@@ -36,8 +45,27 @@ subprojects {
 
 	sourceSets.configureEach { if (name == 'gametest') java.srcDir rootProject.file('photo') }
 
-	// Ports that are all data run on NeoForge too. Only the file that describes the mod is different
-	if (file('datapack').isDirectory()) {
+	// NeoForge: ports that are all data only need another file that describes the mod, the others also start in their own way (src/neoforge)
+	def neoforgeCode = file('src/neoforge').isDirectory()
+	if (neoforgeCode) {
+		configurations { neoforgeApi { transitive = false } }
+		def fml = providers.gradleProperty('neoforge_loader_version').get(), bus = providers.gradleProperty('neoforge_bus_version').get()
+		dependencies {
+			neoforgeApi "net.neoforged:neoforge:${neoforge_version}:universal"
+			neoforgeApi "net.neoforged.fancymodloader:loader:${fml}"
+			neoforgeApi "net.neoforged:bus:${bus}"
+		}
+		sourceSets {
+			neoforge { compileClasspath += main.output + main.compileClasspath + configurations.neoforgeApi }
+			neoforgeTest { compileClasspath += main.output + main.compileClasspath + configurations.neoforgeApi }
+		}
+		def neoforgeTestJar = tasks.register('neoforgeTestJar', Jar) {
+			archiveFileName = "${project.name}-neoforge-test.jar"
+			from sourceSets.neoforgeTest.output
+		}
+		assemble.dependsOn neoforgeTestJar
+	}
+	if (neoforgeCode || file('datapack').isDirectory()) {
 		def described = file('src/main/resources/fabric.mod.json')
 		def modsToml = tasks.register('modsToml') {
 			def out = layout.buildDirectory.file('neoforge/neoforge.mods.toml')
@@ -50,6 +78,8 @@ subprojects {
 			doLast {
 				def d = new groovy.json.JsonSlurper().parse(described)
 				def id = d.id.replace('-', '_')
+				def needs = [[id: 'minecraft', range: range]]
+				if (d.depends['cloth-config2']) needs << [id: 'cloth_config', range: "[${d.depends['cloth-config2'].substring(2)},)"]
 				def q = { s -> '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"' }
 				out.get().asFile.text = """license = ${q(d.license)}
 issueTrackerURL = ${q(d.contact.issues)}
@@ -62,19 +92,23 @@ description = ${q(d.description)}
 authors = ${q(d.authors.join(', '))}
 displayURL = ${q(d.contact.homepage)}
 logoFile = "${d.icon}"
-
+""" + (d.mixins ?: []).collect { """
+[[mixins]]
+config = "${it}"
+""" }.join() + needs.collect { """
 [[dependencies.${id}]]
-modId = "minecraft"
+modId = "${it.id}"
 type = "required"
-versionRange = "${range}"
+versionRange = "${it.range}"
 ordering = "NONE"
-side = "BOTH"
-"""
+side = "${d.environment == 'client' ? 'CLIENT' : 'BOTH'}"
+""" }.join()
 			}
 		}
 		def neoforgeJar = tasks.register('neoforgeJar', Jar) {
 			archiveBaseName = "${project.name}-neoforge"
-			from(sourceSets.main.output) { exclude 'fabric.mod.json' }
+			from(sourceSets.main.output) { exclude 'fabric.mod.json', '**/fabric/**' }
+			if (neoforgeCode) from sourceSets.neoforge.output
 			from(modsToml) { into 'META-INF' }
 			['LICENSE', 'NOTICE'].each { f -> if (file(f).exists()) from(f) { rename { "${f}_${project.name}" } } }
 		}

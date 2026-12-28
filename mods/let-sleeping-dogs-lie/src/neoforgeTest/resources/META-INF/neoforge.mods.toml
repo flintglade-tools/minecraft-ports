@@ -1,0 +1,6 @@
+license = "LGPL-3.0-only"
+
+[[mods]]
+modId = "dogslie_check"
+version = "1"
+displayName = "Let Sleeping Dogs Lie check"

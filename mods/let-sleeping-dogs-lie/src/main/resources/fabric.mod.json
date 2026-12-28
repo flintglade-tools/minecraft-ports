@@ -15,8 +15,8 @@
   "icon": "icon.png",
   "environment": "client",
   "entrypoints": {
-    "client": ["me.ichun.mods.dogslie.LetSleepingDogsLie"],
-    "modmenu": ["me.ichun.mods.dogslie.ModMenuIntegration"]
+    "client": ["me.ichun.mods.dogslie.fabric.LetSleepingDogsLieFabric"],
+    "modmenu": ["me.ichun.mods.dogslie.fabric.ModMenuIntegration"]
   },
   "mixins": ["dogslie.mixins.json"],
   "depends": {
