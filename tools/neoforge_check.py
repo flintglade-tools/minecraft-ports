@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Starts a NeoForge server with one port in it and asks the game for everything the port contains.
+
+  neoforge_check.py <port> <folder with the jars>
+"""
+import re, subprocess, sys, threading, time, urllib.request
+from pathlib import Path
+
+port, jars = sys.argv[1], Path(sys.argv[2])
+version = re.search(r'^neoforge_version=(.+)$', Path('gradle.properties').read_text(), re.M).group(1)
+server, data = Path('server'), Path('mods') / port / 'datapack/data'
+BAD = re.compile(r"<--\[HERE\]|Unknown |Can't find |There is no |Could not find |Incorrect argument|Invalid |not loaded")
+BROKEN = re.compile(r"Failed to load function|Couldn't (parse|load) (data|element|loot|tag)|Failed to parse .* from pack|Failed to load datapacks|Mod loading has failed")
+
+def commands():
+    yield 'forceload add -48 -48 79 79'
+    for ns in sorted(p for p in data.iterdir() if p.is_dir()):
+        def ids(kind, end='.json'): return [f'{ns.name}:{f.relative_to(ns / kind).with_suffix("")}' for f in sorted((ns / kind).rglob('*' + end))]
+        yield from (f'schedule function {i} 100000s replace' for i in ids('function', '.mcfunction'))
+        yield from (f'execute if predicate {i}' for i in ids('predicate'))
+        yield from (f'loot spawn 0 200 0 loot {i}' for i in ids('loot_table'))
+        yield from (f'place template {i} 0 100 0' for i in ids('structure', '.nbt'))
+        yield from (f'locate structure {i}' for i in ids('worldgen/structure'))
+        yield from (f'locate biome {i}' for i in ids('worldgen/biome'))
+
+server.mkdir(exist_ok=True); (server / 'mods').mkdir(exist_ok=True)
+urllib.request.urlretrieve(f'https://maven.neoforged.net/releases/net/neoforged/neoforge/{version}/neoforge-{version}-installer.jar', server / 'installer.jar')
+subprocess.run(['java', '-jar', 'installer.jar', '--installServer', '.'], cwd=server, check=True, stdout=subprocess.DEVNULL)
+jar = next(jars.rglob(f'{port}-neoforge-*.jar'))
+(server / 'mods' / jar.name).write_bytes(jar.read_bytes())
+(server / 'eula.txt').write_text('eula=true\n')
+(server / 'server.properties').write_text('online-mode=false\nlevel-seed=5\nview-distance=4\nmax-tick-time=-1\n')
+game = subprocess.Popen(['java', '-Xmx3G', '@' + str(next((server / 'libraries').rglob('unix_args.txt')).relative_to(server)), 'nogui'],
+                        cwd=server, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+lines = []
+threading.Thread(target=lambda: [lines.append(l.rstrip()) for l in game.stdout], daemon=True).start()
+
+def until(text, seconds, start=0):
+    end = time.time() + seconds
+    while time.time() < end:
+        for i in range(start, len(lines)):
+            if text in lines[i]: return i
+        if game.poll() is not None: break
+        time.sleep(.1)
+    print('\n'.join(lines[-60:])); sys.exit(f'no "{text}" within {seconds} seconds')
+
+def ask(command, n):
+    start = len(lines)
+    game.stdin.write(f'{command}\nsay answered {n}\n'); game.stdin.flush()
+    end = until(f'answered {n}', 180, start)
+    return [re.sub(r'^.*?\]: ', '', l) for l in lines[start:end]]
+
+until('Done (', 400)
+faults, asked = [], 0
+packs = ' '.join(ask('datapack list enabled', 'packs'))
+print(packs)
+if f'mod/{port.replace("-", "_")}' not in packs: faults.append('the game did not load it: ' + packs)
+for asked, command in enumerate(commands(), 1):
+    answer = ask(command, asked)
+    if any(BAD.search(l) for l in answer): faults.append(f'{command}: {" / ".join(answer)}')
+game.stdin.write('stop\n'); game.stdin.flush(); game.wait(120)
+faults += [l for l in lines if BROKEN.search(l)]
+print(f'{port} on NeoForge {version}: asked for {asked} things, {len(faults)} faults')
+if faults: sys.exit('\n'.join(faults[:40]))

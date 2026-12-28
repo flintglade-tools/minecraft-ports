@@ -15,11 +15,15 @@ jobs:
     timeout-minutes: 30
     outputs:
       mods: ${{ steps.mods.outputs.mods }}
+      data: ${{ steps.mods.outputs.data }}
     steps:
       - uses: actions/checkout@v7
       - id: mods
         env: { ONLY: "${{ inputs.only }}" }
-        run: echo "mods=$(for d in mods/*/build.gradle; do basename "$(dirname "$d")"; done | jq -Rsc --arg only "$ONLY" 'split("\n") | map(select(. != "" and ($only == "" or . == $only)))')" >> "$GITHUB_OUTPUT"
+        run: |
+          list() { for d in "$@"; do basename "$(dirname "$d")"; done | jq -Rsc --arg only "$ONLY" 'split("\n") | map(select(. != "" and ($only == "" or . == $only)))'; }
+          echo "mods=$(list mods/*/build.gradle)" >> "$GITHUB_OUTPUT"
+          echo "data=$(list mods/*/datapack)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 25 }
       - uses: gradle/actions/setup-gradle@v6
@@ -63,3 +67,24 @@ jobs:
             mods/*/build/run/**/logs/latest.log
             mods/*/build/run/**/crash-reports/**
             mods/*/run/**/screenshots/**
+  neoforge:
+    needs: build
+    if: needs.build.outputs.data != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: ${{ fromJSON(needs.build.outputs.data) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 25 }
+      - uses: actions/download-artifact@v7
+        with: { name: jars, path: jars }
+      - name: Try everything in it on a real NeoForge server
+        env: { MOD: "${{ matrix.mod }}" }
+        run: python3 tools/neoforge_check.py "$MOD" jars
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "neoforge-log-${{ matrix.mod }}", path: server/logs/latest.log }

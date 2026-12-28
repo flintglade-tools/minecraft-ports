@@ -36,6 +36,51 @@ subprojects {
 
 	sourceSets.configureEach { if (name == 'gametest') java.srcDir rootProject.file('photo') }
 
+	// Ports that are all data run on NeoForge too. Only the file that describes the mod is different
+	if (file('datapack').isDirectory()) {
+		def described = file('src/main/resources/fabric.mod.json')
+		def modsToml = tasks.register('modsToml') {
+			def out = layout.buildDirectory.file('neoforge/neoforge.mods.toml')
+			def number = project.version
+			def line = minecraft_range.substring(1).tokenize('.')*.toInteger()
+			def range = "[${line[0]}.${line[1]},${line[0]}.${line[1] + 1})"
+			inputs.file(described)
+			inputs.properties([number: number, range: range])
+			outputs.file(out)
+			doLast {
+				def d = new groovy.json.JsonSlurper().parse(described)
+				def id = d.id.replace('-', '_')
+				def q = { s -> '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"' }
+				out.get().asFile.text = """license = ${q(d.license)}
+issueTrackerURL = ${q(d.contact.issues)}
+
+[[mods]]
+modId = "${id}"
+version = "${number}"
+displayName = ${q(d.name)}
+description = ${q(d.description)}
+authors = ${q(d.authors.join(', '))}
+displayURL = ${q(d.contact.homepage)}
+logoFile = "${d.icon}"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${range}"
+ordering = "NONE"
+side = "BOTH"
+"""
+			}
+		}
+		def neoforgeJar = tasks.register('neoforgeJar', Jar) {
+			archiveBaseName = "${project.name}-neoforge"
+			from(sourceSets.main.output) { exclude 'fabric.mod.json' }
+			from(modsToml) { into 'META-INF' }
+			['LICENSE', 'NOTICE'].each { f -> if (file(f).exists()) from(f) { rename { "${f}_${project.name}" } } }
+		}
+		assemble.dependsOn neoforgeJar
+	}
+
 	jar { from('LICENSE') { rename { "LICENSE_${project.name}" } } }
 	test { useJUnitPlatform() }
 }
