@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
+import net.minecraft.world.level.levelgen.placement.FeaturePlacer;
 import photo.Photo;
 
 /** Visits lush caves in an ordinary world and counts what grows there. */
@@ -45,12 +46,16 @@ public class CaveTest implements FabricClientGameTest {
     /** Bee nests and lily pads are rare enough to miss in one cave, so these grow in a room made for them: half pool, half moss. */
     static void rare(ClientGameTestContext context) {
         try (var game = context.worldBuilder().create()) {
+            game.getConnection().waitForChunksRender();
+            context.waitTicks(60);
             for (String c : new String[] {"gamerule max_block_modifications 9999999", "fillbiome -24 -64 -24 24 40 24 lush_caves", "fill -24 -61 -24 24 -61 24 moss_block", "fill -24 -63 -24 24 -61 0 water"}) game.getServer().runCommand(c);
             Map<String, Integer> found = game.getServer().computeOnServer(s -> {
                 var level = s.overworld();
+                if (!level.getBlockState(new BlockPos(20, -61, -20)).is(Blocks.WATER) || !level.getBiome(new BlockPos(20, -60, 20)).is(Biomes.LUSH_CAVES)) throw new AssertionError("the room is not there");
+                var placer = new FeaturePlacer(level, level.getChunkSource().getGenerator());
                 for (String name : new String[] {"waterlily_cave", "bee_nest"}) {
                     var feature = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE).getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, Identifier.withDefaultNamespace(name))).value();
-                    for (int i = 0; i < 60; i++) feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), new BlockPos(-8, -64, -8 + i % 2 * 16));
+                    for (int i = 0; i < 60; i++) placer.placeWithBiomeCheck(feature, level.getRandom(), new BlockPos(-8, -64, -8 + i % 2 * 16));
                 }
                 Map<String, Integer> n = new TreeMap<>();
                 for (BlockPos p : BlockPos.betweenClosed(-32, -61, -32, 32, -50, 32)) {
