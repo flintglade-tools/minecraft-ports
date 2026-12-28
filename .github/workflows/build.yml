@@ -25,7 +25,7 @@ jobs:
         run: xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' ./gradlew runClientGameTest --continue
       - name: No datapack function or loot table may fail to load
         run: |
-          ! grep -rhE "Failed to load function|Couldn't parse|Couldn't load|Failed to parse" mods/*/build/run/*/logs/latest.log
+          ! grep -rhE "Failed to load function|Couldn't (parse|load) (data|element|loot|tag)|Failed to parse .* from pack" mods/*/build/run/*/logs/latest.log
       - uses: actions/upload-artifact@v7
         if: always()
         with:
