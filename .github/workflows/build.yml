@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       photos: { description: Also take gallery pictures, type: boolean, default: false }
+      only: { description: Play just this one, type: string, default: '' }
 permissions:
   contents: read
 jobs:
@@ -23,8 +24,8 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers
       - name: Test in a real client
         timeout-minutes: ${{ inputs.photos && 40 || 20 }}
-        env: { LIBGL_ALWAYS_SOFTWARE: 1, PHOTOS: "${{ inputs.photos && '1' || '0' }}" }
-        run: xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' ./gradlew runClientGameTest --continue
+        env: { LIBGL_ALWAYS_SOFTWARE: 1, PHOTOS: "${{ inputs.photos && '1' || '0' }}", ONLY: "${{ inputs.only }}" }
+        run: xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' ./gradlew "${ONLY:+:$ONLY:}runClientGameTest" --continue
       - name: No datapack function or loot table may fail to load
         run: |
           ! grep -rhE "Failed to load function|Couldn't (parse|load) (data|element|loot|tag)|Failed to parse .* from pack" mods/*/build/run/*/logs/latest.log

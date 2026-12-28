@@ -1,0 +1,305 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "features": [
+    {
+      "feature": {
+        "type": "minecraft:block_column",
+        "direction": "up",
+        "allowed_placement": {
+          "type": "minecraft:matching_blocks",
+          "blocks": "minecraft:water"
+        },
+        "prioritize_tip": true,
+        "layers": [
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:small_dripleaf",
+              "properties": {
+                "facing": "north",
+                "half": "lower",
+                "waterlogged": "true"
+              }
+            }
+          },
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:small_dripleaf",
+              "properties": {
+                "facing": "north",
+                "half": "upper",
+                "waterlogged": "true"
+              }
+            }
+          }
+        ]
+      },
+      "placement": []
+    },
+    {
+      "feature": {
+        "type": "minecraft:block_column",
+        "direction": "up",
+        "allowed_placement": {
+          "type": "minecraft:matching_blocks",
+          "blocks": "minecraft:water"
+        },
+        "prioritize_tip": true,
+        "layers": [
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:small_dripleaf",
+              "properties": {
+                "facing": "south",
+                "half": "lower",
+                "waterlogged": "true"
+              }
+            }
+          },
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:small_dripleaf",
+              "properties": {
+                "facing": "south",
+                "half": "upper",
+                "waterlogged": "true"
+              }
+            }
+          }
+        ]
+      },
+      "placement": []
+    },
+    {
+      "feature": {
+        "type": "minecraft:block_column",
+        "direction": "up",
+        "allowed_placement": {
+          "type": "minecraft:matching_blocks",
+          "blocks": "minecraft:water"
+        },
+        "prioritize_tip": true,
+        "layers": [
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:small_dripleaf",
+              "properties": {
+                "facing": "west",
+                "half": "lower",
+                "waterlogged": "true"
+              }
+            }
+          },
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:small_dripleaf",
+              "properties": {
+                "facing": "west",
+                "half": "upper",
+                "waterlogged": "true"
+              }
+            }
+          }
+        ]
+      },
+      "placement": []
+    },
+    {
+      "feature": {
+        "type": "minecraft:block_column",
+        "direction": "up",
+        "allowed_placement": {
+          "type": "minecraft:matching_blocks",
+          "blocks": "minecraft:water"
+        },
+        "prioritize_tip": true,
+        "layers": [
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:small_dripleaf",
+              "properties": {
+                "facing": "east",
+                "half": "lower",
+                "waterlogged": "true"
+              }
+            }
+          },
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:small_dripleaf",
+              "properties": {
+                "facing": "east",
+                "half": "upper",
+                "waterlogged": "true"
+              }
+            }
+          }
+        ]
+      },
+      "placement": []
+    },
+    {
+      "feature": {
+        "type": "minecraft:block_column",
+        "direction": "up",
+        "allowed_placement": {
+          "type": "minecraft:matching_blocks",
+          "blocks": "minecraft:water"
+        },
+        "prioritize_tip": true,
+        "layers": [
+          {
+            "height": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 0,
+              "max_inclusive": 25
+            },
+            "provider": {
+              "id": "minecraft:big_dripleaf_stem",
+              "properties": {
+                "waterlogged": "true",
+                "facing": "north"
+              }
+            }
+          },
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:big_dripleaf",
+              "properties": {
+                "waterlogged": "true",
+                "tilt": "none",
+                "facing": "north"
+              }
+            }
+          }
+        ]
+      },
+      "placement": []
+    },
+    {
+      "feature": {
+        "type": "minecraft:block_column",
+        "direction": "up",
+        "allowed_placement": {
+          "type": "minecraft:matching_blocks",
+          "blocks": "minecraft:water"
+        },
+        "prioritize_tip": true,
+        "layers": [
+          {
+            "height": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 0,
+              "max_inclusive": 25
+            },
+            "provider": {
+              "id": "minecraft:big_dripleaf_stem",
+              "properties": {
+                "waterlogged": "true",
+                "facing": "south"
+              }
+            }
+          },
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:big_dripleaf",
+              "properties": {
+                "waterlogged": "true",
+                "tilt": "none",
+                "facing": "south"
+              }
+            }
+          }
+        ]
+      },
+      "placement": []
+    },
+    {
+      "feature": {
+        "type": "minecraft:block_column",
+        "direction": "up",
+        "allowed_placement": {
+          "type": "minecraft:matching_blocks",
+          "blocks": "minecraft:water"
+        },
+        "prioritize_tip": true,
+        "layers": [
+          {
+            "height": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 0,
+              "max_inclusive": 25
+            },
+            "provider": {
+              "id": "minecraft:big_dripleaf_stem",
+              "properties": {
+                "waterlogged": "true",
+                "facing": "west"
+              }
+            }
+          },
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:big_dripleaf",
+              "properties": {
+                "waterlogged": "true",
+                "tilt": "none",
+                "facing": "west"
+              }
+            }
+          }
+        ]
+      },
+      "placement": []
+    },
+    {
+      "feature": {
+        "type": "minecraft:block_column",
+        "direction": "up",
+        "allowed_placement": {
+          "type": "minecraft:matching_blocks",
+          "blocks": "minecraft:water"
+        },
+        "prioritize_tip": true,
+        "layers": [
+          {
+            "height": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 0,
+              "max_inclusive": 25
+            },
+            "provider": {
+              "id": "minecraft:big_dripleaf_stem",
+              "properties": {
+                "waterlogged": "true",
+                "facing": "east"
+              }
+            }
+          },
+          {
+            "height": 1,
+            "provider": {
+              "id": "minecraft:big_dripleaf",
+              "properties": {
+                "waterlogged": "true",
+                "tilt": "none",
+                "facing": "east"
+              }
+            }
+          }
+        ]
+      },
+      "placement": []
+    }
+  ]
+}

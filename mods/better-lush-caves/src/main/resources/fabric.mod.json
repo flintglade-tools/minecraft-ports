@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "better-lush-caves",
+  "version": "${version}",
+  "name": "Better Lush Caves",
+  "description": "Fuller lush caves: planted aquifers, flowers, bee nests, lily pads and spore blossom drift. EMD's data pack for current Minecraft.",
+  "authors": [
+    "EMD"
+  ],
+  "contributors": [
+    "Flintglade (port)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/flintglade-tools/minecraft-ports",
+    "sources": "https://github.com/flintglade-tools/minecraft-ports",
+    "issues": "https://github.com/flintglade-tools/minecraft-ports/issues"
+  },
+  "license": "Apache-2.0",
+  "icon": "pack.png",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.20",
+    "minecraft": "${minecraft_range}",
+    "fabric-resource-loader-v1": "*"
+  }
+}

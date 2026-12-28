@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "weight": 60,
+        "data": {
+          "id": "minecraft:water"
+        }
+      },
+      {
+        "weight": 90,
+        "data": {
+          "id": "minecraft:moss_block"
+        }
+      },
+      {
+        "weight": 10,
+        "data": {
+          "id": "minecraft:glow_lichen",
+          "properties": {
+            "waterlogged": "true",
+            "west": "false",
+            "up": "true",
+            "south": "false",
+            "north": "false",
+            "east": "false",
+            "down": "false"
+          }
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "id": "minecraft:hanging_roots",
+          "properties": {
+            "waterlogged": "true"
+          }
+        }
+      }
+    ]
+  }
+}

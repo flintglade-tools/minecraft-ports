@@ -1,0 +1,121 @@
+{
+  "type": "minecraft:block_column",
+  "direction": "down",
+  "allowed_placement": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:air",
+      "minecraft:cave_air",
+      "minecraft:moss_block"
+    ]
+  },
+  "prioritize_tip": false,
+  "layers": [
+    {
+      "height": 1,
+      "provider": {
+        "type": "minecraft:weighted",
+        "entries": [
+          {
+            "weight": 4,
+            "data": {
+              "id": "minecraft:flowering_azalea"
+            }
+          },
+          {
+            "weight": 7,
+            "data": {
+              "id": "minecraft:azalea"
+            }
+          },
+          {
+            "weight": 25,
+            "data": {
+              "id": "minecraft:moss_carpet"
+            }
+          },
+          {
+            "weight": 10,
+            "data": {
+              "id": "minecraft:glow_lichen",
+              "properties": {
+                "down": "true",
+                "east": "false",
+                "north": "false",
+                "south": "false",
+                "up": "false",
+                "waterlogged": "false",
+                "west": "false"
+              }
+            }
+          },
+          {
+            "weight": 50,
+            "data": {
+              "id": "minecraft:short_grass"
+            }
+          },
+          {
+            "weight": 10,
+            "data": {
+              "id": "minecraft:tall_grass",
+              "properties": {
+                "half": "lower"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "height": 1,
+      "provider": {
+        "id": "minecraft:moss_block"
+      }
+    },
+    {
+      "height": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "weight": 2,
+            "data": 0
+          },
+          {
+            "weight": 1,
+            "data": 1
+          }
+        ]
+      },
+      "provider": {
+        "type": "minecraft:weighted",
+        "entries": [
+          {
+            "weight": 5,
+            "data": {
+              "id": "minecraft:cave_vines",
+              "properties": {
+                "berries": "false"
+              }
+            }
+          },
+          {
+            "weight": 5,
+            "data": {
+              "id": "minecraft:cave_vines",
+              "properties": {
+                "berries": "true"
+              }
+            }
+          },
+          {
+            "weight": 1,
+            "data": {
+              "id": "minecraft:spore_blossom"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

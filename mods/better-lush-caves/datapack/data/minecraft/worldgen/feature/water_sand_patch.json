@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:random_selector",
+  "features": [],
+  "default": {
+    "feature": {
+      "type": "minecraft:disk",
+      "half_height": 1,
+      "radius": 2,
+      "state_provider": {
+        "id": "minecraft:sand"
+      },
+      "target": {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "minecraft:stone",
+          "minecraft:deepslate",
+          "minecraft:magma_block",
+          "minecraft:granite",
+          "minecraft:andesite",
+          "minecraft:diorite",
+          "minecraft:gravel",
+          "minecraft:tuff",
+          "minecraft:dirt"
+        ]
+      }
+    },
+    "placement": [
+      {
+        "type": "minecraft:block_predicate_filter",
+        "predicate": {
+          "type": "minecraft:matching_fluids",
+          "fluids": "minecraft:water"
+        }
+      }
+    ]
+  }
+}

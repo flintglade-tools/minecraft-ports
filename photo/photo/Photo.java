@@ -1,5 +1,8 @@
 package photo;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
@@ -10,6 +13,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /** Gallery pictures from an ordinary world. Only runs when PHOTOS is set. */
@@ -48,7 +52,7 @@ public final class Photo implements AutoCloseable {
     }
 
     public BlockPos biome(String id) {
-        BlockPos p = game.getServer().computeOnServer(s -> s.overworld().findClosestBiome3d((Holder<net.minecraft.world.level.biome.Biome> b) -> b.is(Identifier.parse(id)), BlockPos.ZERO, 6400, 32, 64).getFirst());
+        BlockPos p = game.getServer().computeOnServer(s -> s.overworld().findClosestBiome3d((Holder<Biome> b) -> b.is(Identifier.parse(id)), BlockPos.ZERO, 6400, 32, 64).getFirst());
         System.out.println("PHOTO " + id + " at " + p);
         return p;
     }
@@ -75,6 +79,38 @@ public final class Photo implements AutoCloseable {
     }
 
     public void take(String name) { context.takeScreenshot(TestScreenshotOptions.of(name).withSize(1600, 900)); }
+
+    /** Pictures from the most open spots in a cave, looking along the longest view. */
+    public void vista(BlockPos middle, int radius, Predicate<Holder<Biome>> where, int pictures, String name) {
+        List<double[]> best = game.getServer().computeOnServer(s -> {
+            var level = s.overworld();
+            List<double[]> found = new ArrayList<>();
+            for (BlockPos p : BlockPos.betweenClosed(middle.offset(-radius, -30, -radius), middle.offset(radius, 40, radius))) {
+                if ((p.getX() & 3) != 0 || (p.getZ() & 3) != 0 || (p.getY() & 1) != 0 || !level.getBlockState(p).isAir() || level.canSeeSky(p) || !where.test(level.getBiome(p))) continue;
+                for (int yaw = 0; yaw < 360; yaw += 30) {
+                    double open = 0;
+                    for (int turn = -30; turn <= 30; turn += 15) {
+                        double a = Math.toRadians(yaw + turn), x = p.getX() + 0.5, y = p.getY() + 0.5, z = p.getZ() + 0.5;
+                        int d = 0;
+                        while (d < 40 && level.getBlockState(BlockPos.containing(x, y, z)).isAir()) { x -= Math.sin(a); y -= 0.15; z += Math.cos(a); d++; }
+                        open += Math.min(d, 28);
+                    }
+                    found.add(new double[] {open, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, yaw});
+                }
+            }
+            found.sort((a, b) -> Double.compare(b[0], a[0]));
+            List<double[]> apart = new ArrayList<>();
+            for (double[] f : found)
+                if (apart.size() < pictures && apart.stream().allMatch(o -> Math.hypot(o[1] - f[1], o[3] - f[3]) > 14 || Math.abs(o[4] - f[4]) > 80)) apart.add(f);
+            return apart;
+        });
+        int i = 0;
+        for (double[] b : best) {
+            run("tp @p " + b[1] + " " + b[2] + " " + b[3] + " " + b[4] + " 9");
+            settle();
+            take("photo-" + name + "-" + i++);
+        }
+    }
 
     @Override
     public void close() { hud(); game.close(); }

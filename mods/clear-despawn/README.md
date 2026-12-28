@@ -3,7 +3,7 @@
 Dropped items blink during their last seconds, so you can see what is about to vanish and grab it in time. It runs on the client only and works on any server.
 
 ## Install
-Put the jar in `mods`. It needs [Cloth Config](https://modrinth.com/mod/cloth-config). [Mod Menu](https://modrinth.com/mod/modmenu) is optional.
+Put the jar in `mods`. It needs Fabric and [Cloth Config](https://modrinth.com/mod/cloth-config). [Mod Menu](https://modrinth.com/mod/modmenu) is optional.
 
 ## Settings
 Open them from Mod Menu, or edit `config/cleardespawn.toml`.

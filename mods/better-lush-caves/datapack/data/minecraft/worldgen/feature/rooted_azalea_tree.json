@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:root_system",
+  "hanging_root_state_provider": {
+    "id": "minecraft:hanging_roots",
+    "properties": {
+      "waterlogged": "false"
+    }
+  },
+  "hanging_root_placement_attempts": 20,
+  "allowed_vertical_water_for_tree": 2,
+  "allowed_tree_position": {
+    "predicates": [
+      {
+        "predicates": [
+          {
+            "blocks": [
+              "minecraft:air",
+              "minecraft:cave_air",
+              "minecraft:void_air",
+              "minecraft:water"
+            ],
+            "type": "minecraft:matching_blocks"
+          },
+          {
+            "tag": "minecraft:leaves",
+            "type": "minecraft:matching_block_tag"
+          },
+          {
+            "tag": "minecraft:replaceable_by_trees",
+            "type": "minecraft:matching_block_tag"
+          }
+        ],
+        "type": "minecraft:any_of"
+      },
+      {
+        "offset": [
+          0,
+          -1,
+          0
+        ],
+        "tag": "minecraft:substrate_overworld",
+        "type": "minecraft:matching_block_tag"
+      }
+    ],
+    "type": "minecraft:all_of"
+  },
+  "root_column_max_height": 100,
+  "hanging_root_radius": 3,
+  "hanging_roots_vertical_span": 2,
+  "root_replaceable": "#minecraft:azalea_root_replaceable",
+  "root_state_provider": {
+    "id": "minecraft:rooted_dirt"
+  },
+  "root_placement_attempts": 20,
+  "feature": {
+    "feature": "minecraft:azalea_tree",
+    "placement": []
+  },
+  "required_vertical_space_for_tree": 3,
+  "root_radius": 3
+}
