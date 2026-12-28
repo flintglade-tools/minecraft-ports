@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.animal.wolf.Wolf;
+import photo.Photo;
 
 /** Lets a dog lie down, wakes it by walking up to it, and lines up every pose for a look. */
 public class NapTest implements FabricClientGameTest {
@@ -63,6 +64,33 @@ public class NapTest implements FabricClientGameTest {
                 game.getServer().runCommand("execute positioned " + f[0] + " " + (-60 + f[1]) + " " + f[2] + " facing " + f[0] * 0.8 + " -59.7 " + f[3] + " run tp @p ~ ~-1.62 ~ ~ ~");
                 context.waitTicks(20);
                 context.takeScreenshot("photo-dogs-" + i);
+            }
+            if (Photo.wanted()) fireside(context, game);
+        }
+    }
+
+    /** The picture for the gallery: a pack on the rug by the fire. */
+    static void fireside(ClientGameTestContext context, TestSingleplayerContext game) {
+        for (String c : new String[] {"kill @e[type=wolf]", "tp @p 100 -58 -3", "fill 94 -61 -6 106 -61 6 spruce_planks", "fill 94 -60 6 106 -55 6 stripped_spruce_wood", "fill 94 -60 -6 94 -55 6 oak_planks", "fill 106 -60 -6 106 -55 6 oak_planks",
+                "fill 98 -60 5 102 -55 7 bricks", "fill 99 -60 5 101 -59 6 air", "setblock 100 -60 6 campfire", "setblock 99 -60 6 campfire", "setblock 101 -60 6 campfire", "fill 97 -58 4 103 -58 4 spruce_slab[type=top]", "setblock 98 -57 4 potted_fern", "setblock 100 -57 4 candle[candles=3,lit=true]", "setblock 102 -57 4 potted_poppy",
+                "fill 95 -60 5 96 -57 5 bookshelf", "fill 104 -60 5 105 -57 5 bookshelf", "setblock 95 -56 5 lantern", "setblock 105 -56 5 lantern", "fill 96 -60 0 104 -60 3 red_carpet", "fill 97 -60 1 103 -60 2 orange_carpet",
+                "setblock 95 -60 2 spruce_stairs[facing=west]", "setblock 105 -60 2 spruce_stairs[facing=east]", "setblock 95 -60 4 barrel[facing=up]", "setblock 95 -59 4 lantern", "setblock 105 -60 4 barrel[facing=up]", "setblock 105 -59 4 lantern"}) game.getServer().runCommand(c);
+        Object[][] pack = {{98.1, 0.9, 200, "pale", 14, "", "Straight", "SprawledBack"}, {100.2, 2.6, 250, "black", 11, "", "SideL", "SideL"}, {102.3, 1.3, 150, "rusty", 3, "", "Sprawled", "StraightBack"}, {100.1, 0.6, 170, "spotted", 5, ",Age:-24000", "Sprawled", "SprawledBack"}, {98.4, 2.8, 215, "chestnut", 1, ",Age:-24000", "SprawledBack", "Straight"}, {103.4, 2.9, 120, "woods", 9, "", "SkewedL", "Straight"}};
+        for (Object[] d : pack) game.getServer().runCommand("summon wolf " + d[0] + " -59.93 " + d[1] + " {NoAI:1b,Sitting:1b,CollarColor:" + d[4] + "b,Rotation:[" + d[2] + "f,0f],variant:\"" + d[3] + "\"" + d[5] + "}");
+        game.getServer().runCommand("execute as @e[type=wolf] run data modify entity @s Owner set from entity @p UUID");
+        context.waitFor(mc -> dogs(mc).size() == pack.length);
+        context.waitTicks(60);
+        context.runOnClient(mc -> {
+            for (Wolf dog : dogs(mc)) for (Object[] d : pack) if (Math.hypot(dog.getX() - (double) d[0], dog.getZ() - (double) d[1]) < 0.3) nap(dog).pose = new Pose("foreleg" + d[6], "hindleg" + d[7]);
+        });
+        double[][] from = {{100, -58.3, -2.6, 100, -59.6, 2.4}, {97.2, -58.5, -1.8, 100.6, -59.8, 2}, {103, -58.7, -1.6, 99.8, -59.7, 2}, {100, -59, -1.2, 100.2, -59.7, 2}};
+        for (String time : new String[] {"noon", "midnight"}) {
+            game.getServer().runCommand("time set " + time);
+            for (int i = 0; i < from.length; i++) {
+                double[] f = from[i];
+                game.getServer().runCommand("execute positioned " + f[0] + " " + f[1] + " " + f[2] + " facing " + f[3] + " " + f[4] + " " + f[5] + " run tp @p ~ ~-1.62 ~ ~ ~");
+                context.waitTicks(40);
+                context.takeScreenshot("photo-fire-" + time + "-" + i);
             }
         }
     }
