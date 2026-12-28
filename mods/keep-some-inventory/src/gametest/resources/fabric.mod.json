@@ -3,6 +3,6 @@
   "id": "keep-some-inventory-test",
   "version": "1.0.0",
   "environment": "*",
-  "entrypoints": { "fabric-client-gametest": ["keepsomeinventory.DeathTest"] },
+  "entrypoints": { "fabric-client-gametest": ["keepsomeinventory.DeathTest", "keepsomeinventory.DeathPhotos"] },
   "depends": { "keep-some-inventory": "*", "fabric-client-gametest-api-v1": "*" }
 }
