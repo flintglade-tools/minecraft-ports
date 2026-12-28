@@ -1,0 +1,360 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "#Y#",
+  "XOX",
+  "#Y#"
+ ],
+ "key": {
+  "#": "minecraft:amethyst_shard",
+  "Y": "minecraft:emerald",
+  "O": "minecraft:book",
+  "X": "minecraft:gold_ingot"
+ },
+ "result": {
+  "id": "minecraft:written_book",
+  "components": {
+   "minecraft:custom_name": [
+    {
+     "text": "Book ",
+     "color": "#B9E45A",
+     "italic": false
+    },
+    {
+     "text": "of ",
+     "color": "#72B036",
+     "italic": false
+    },
+    {
+     "text": "Experience",
+     "color": "#27753B",
+     "italic": false
+    }
+   ],
+   "minecraft:lore": [
+    [
+     {
+      "text": "0",
+      "color": "white",
+      "italic": false
+     },
+     {
+      "text": " Experience Stored",
+      "color": "dark_gray",
+      "italic": false
+     }
+    ]
+   ],
+   "minecraft:custom_data": {
+    "ps_boe": 0
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:tooltip_display": {
+    "hidden_components": [
+     "minecraft:written_book_content"
+    ]
+   },
+   "minecraft:written_book_content": {
+    "title": "Book of Experience",
+    "author": "",
+    "generation": 3,
+    "resolved": true,
+    "pages": [
+     [
+      "",
+      {
+       "text": "  >>",
+       "color": "green"
+      },
+      {
+       "text": " Take Levels ",
+       "color": "dark_green",
+       "bold": true
+      },
+      {
+       "text": "<<",
+       "color": "green",
+       "bold": false
+      },
+      {
+       "text": "\n"
+      },
+      {
+       "text": "          [ +",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "+1 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 2"
+       }
+      },
+      {
+       "text": "0",
+       "color": "#FFFAEA",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "+1 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 2"
+       }
+      },
+      {
+       "text": "1 ]\n",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "+1 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 2"
+       }
+      },
+      {
+       "text": "          [ +",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "+3 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 3"
+       }
+      },
+      {
+       "text": "0",
+       "color": "#FFFAEA",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "+3 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 3"
+       }
+      },
+      {
+       "text": "3 ]\n",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "+3 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 3"
+       }
+      },
+      {
+       "text": "          [ +10 ]\n",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "+10 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 9"
+       }
+      },
+      {
+       "text": "          [ +30 ]",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "+30 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 4"
+       }
+      },
+      {
+       "text": "\n_",
+       "color": "#FFF6E0"
+      },
+      {
+       "text": "      [TAKE ALL]\n\n",
+       "color": "dark_purple",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "Take All Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 5"
+       }
+      },
+      {
+       "text": " >>",
+       "color": "green"
+      },
+      {
+       "text": " Store Levels ",
+       "color": "dark_green",
+       "bold": true
+      },
+      {
+       "text": "<<",
+       "color": "green",
+       "bold": false
+      },
+      {
+       "text": "\n"
+      },
+      {
+       "text": "          [ -",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "-1 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 6"
+       }
+      },
+      {
+       "text": "0",
+       "color": "#FFFDF0",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "-1 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 6"
+       }
+      },
+      {
+       "text": "1 ]\n",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "-1 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 6"
+       }
+      },
+      {
+       "text": "          [ -",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "-3 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 10"
+       }
+      },
+      {
+       "text": "0",
+       "color": "#FFFDF0",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "-3 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 10"
+       }
+      },
+      {
+       "text": "3 ]\n",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "-3 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 10"
+       }
+      },
+      {
+       "text": "          [ -10 ]\n",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "-10 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 11"
+       }
+      },
+      {
+       "text": "          [ -30 ]",
+       "color": "blue",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "-30 Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 7"
+       }
+      },
+      {
+       "text": "\n       [STORE ALL]",
+       "color": "dark_purple",
+       "hover_event": {
+        "action": "show_text",
+        "value": {
+         "text": "Store All Levels"
+        }
+       },
+       "click_event": {
+        "action": "run_command",
+        "command": "/trigger ps_boe set 8"
+       }
+      }
+     ]
+    ]
+   }
+  }
+ }
+}

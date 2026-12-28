@@ -1,0 +1,1 @@
+$item modify entity @s $(slot) [{type:"minecraft:set_custom_data",tag:{ps_boe:$(xp)}},{type:"minecraft:set_lore",mode:"replace_all",lore:[[{text:"$(xp)",color:"white",italic:false},{text:" Experience Stored",color:"dark_gray",italic:false}]]}]
