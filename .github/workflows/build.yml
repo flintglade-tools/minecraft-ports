@@ -4,10 +4,6 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      gradle_args:
-        description: Extra Gradle properties, for example -Pminecraft_version=26.5
-        default: ''
 permissions:
   contents: read
 jobs:
@@ -20,11 +16,16 @@ jobs:
         with: { distribution: temurin, java-version: 25 }
       - uses: gradle/actions/setup-gradle@v6
       - name: Build and unit tests
-        env: { GRADLE_ARGS: '${{ inputs.gradle_args }}' }
-        run: ./gradlew build $GRADLE_ARGS
+        run: ./gradlew build
+      - name: Software OpenGL and Vulkan
+        run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers
       - name: Test in a real client
-        env: { GRADLE_ARGS: '${{ inputs.gradle_args }}' }
-        run: xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew runClientGameTest --continue $GRADLE_ARGS
+        timeout-minutes: 20
+        env: { LIBGL_ALWAYS_SOFTWARE: 1 }
+        run: xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' ./gradlew runClientGameTest --continue
+      - name: No datapack function or loot table may fail to load
+        run: |
+          ! grep -rhE "Failed to load function|Couldn't parse|Couldn't load|Failed to parse" mods/*/build/run/*/logs/latest.log
       - uses: actions/upload-artifact@v7
         if: always()
         with:

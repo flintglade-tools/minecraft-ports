@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "min_format": [
+      129,
+      0
+    ],
+    "max_format": [
+      129,
+      0
+    ],
+    "description": "Rare and strong mobs with custom loot"
+  }
+}

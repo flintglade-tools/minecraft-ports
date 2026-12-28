@@ -1,0 +1,21 @@
+name: MobCaptains
+author: PuckiSilver
+version: v3.5.0
+minecraft: "26.3"
+output: build
+require:
+  - bolt
+
+data_pack:
+  load:
+    - libs/lantern-load.zip
+    - src
+  name: MobCaptains
+  description: Rare and strong mobs with custom loot
+
+pipeline:
+  - mecha
+  - plugins.remove_empty_functions
+  - plugins.credit
+meta:
+  credit: [ps-mob]
